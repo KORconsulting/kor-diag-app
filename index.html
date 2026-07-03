@@ -220,10 +220,21 @@
   .cbbar{height:8px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;}
   .cbbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#A58CF4,#7B5FE0);}
   /* Banda gancho: lavanda llena */
-  .hook{margin-top:42px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
-        background:var(--lav);border:1px solid transparent;border-radius:20px;padding:26px 30px;box-shadow:0 24px 50px -30px rgba(67,48,117,.6);}
-  .hook h3{font-size:clamp(18px,2.4vw,25px);font-weight:800;letter-spacing:-.01em;color:var(--eerie);}
-  .hook p{color:#29224a;font-size:14px;margin-top:5px;}
+  .hook{position:relative;overflow:hidden;margin:42px auto 0;max-width:900px;
+        display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+        background:var(--eerie);border:1px solid transparent;border-radius:20px;padding:26px 34px;box-shadow:0 24px 50px -30px rgba(67,48,117,.6);}
+  .hook::before{content:"";position:absolute;left:50%;top:-60%;width:80%;height:220%;transform:translateX(-50%);pointer-events:none;
+        background:radial-gradient(closest-side,rgba(165,140,244,.32),rgba(165,140,244,0) 72%);}
+  .hook::after{content:"";position:absolute;inset:0;pointer-events:none;
+        background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+        background-size:40px 40px;
+        -webkit-mask-image:radial-gradient(closest-side,#000,transparent 82%);mask-image:radial-gradient(closest-side,#000,transparent 82%);}
+  .hook>div,.hook>a{position:relative;z-index:1;}
+  .hook h3{font-size:clamp(18px,2.4vw,25px);font-weight:800;letter-spacing:-.01em;color:#fff;}
+  .hook p{color:#C9C7D2;font-size:14px;margin-top:5px;}
+  .hook .btn-primary{background:var(--lav);color:var(--eerie);box-shadow:0 18px 40px -16px rgba(165,140,244,.6);}
+  .hook .btn-primary:hover{background:#b6a3f7;}
+  .hook .btn .arrow{background:var(--eerie);color:var(--lav);}
   @media(max-width:760px){.transform{grid-template-columns:1fr;}.tcol{min-height:auto;padding:18px 6px;}.scatter{position:static;inset:auto;margin-top:18px;display:flex;flex-direction:column;gap:10px;}.pnode{position:static!important;max-width:none;}.dust{display:none;}.tcol.right .tree{width:70%;max-width:300px;margin-top:22px;}}
 
   /* ===== 04 · MÉTODO ===== */
