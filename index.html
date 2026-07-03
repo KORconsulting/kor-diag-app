@@ -228,7 +228,20 @@
 
   /* ===== 04 · MÉTODO ===== */
   .metodo{background:transparent;}
-  .met-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start;}
+  .metodo .sec-head{margin-bottom:24px;}
+  /* Sección Problema: diseño sobrio a 2 columnas */
+  .prob-title{text-align:center;font-weight:800;font-size:clamp(30px,4.6vw,52px);letter-spacing:-.025em;line-height:1.1;color:var(--ink);max-width:16ch;margin:0 auto;}
+  .prob-title .korwm{margin:0 .16em;}
+  .prob-split{position:relative;margin-top:56px;padding-top:58px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:64px;row-gap:30px;align-items:start;}
+  .prob-split::before{content:"";position:absolute;top:0;bottom:8px;left:50%;width:1px;background:var(--line);}
+  .prob-node{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--lav-deep);color:#fff;display:grid;place-items:center;z-index:2;box-shadow:0 0 30px 7px rgba(165,140,244,.55),0 8px 22px -8px rgba(67,48,117,.55);}
+  .prob-node .ico{width:22px;height:22px;stroke-width:2.4;}
+  .pitem{display:flex;gap:14px;align-items:flex-start;}
+  .pitem .pico{width:38px;height:38px;flex:none;border-radius:10px;background:var(--lav-soft);color:var(--lav-deep);display:grid;place-items:center;}
+  .pitem .pico .ico{width:19px;height:19px;}
+  .pitem p{font-size:16px;line-height:1.55;color:var(--muted);}
+  @media(max-width:760px){.prob-split{grid-template-columns:1fr;gap:30px;}.prob-split::before{display:none;}.pcol{gap:20px;}}
+  .met-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;}
   .steps{display:flex;flex-direction:column;}
   .step{display:flex;gap:18px;padding-bottom:28px;position:relative;}
   .step:last-child{padding-bottom:0;}
@@ -302,7 +315,7 @@
   .mpil h3{font-size:16px;font-weight:800;margin-bottom:4px;color:var(--ink);line-height:1.2;}
   .mpil p{font-size:13.5px;color:var(--muted);line-height:1.5;}
   /* red de hipótesis embebida */
-  .rhmap{width:100%;height:auto;display:block;border-radius:8px;margin-top:2px;}
+  .rhmap{width:100%;max-width:420px;height:auto;display:block;margin:6px auto;}
   .dashcard{flex:1;background:#FCFBFE;border:1px solid #ECE8F4;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;margin-top:2px;}
   .dashduo{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
   .dashduo .dtitle{font-size:12.5px;font-weight:700;color:#332d44;margin-bottom:14px;}
@@ -316,8 +329,8 @@
   .ritem .chip.st{background:transparent;color:#C7B8F1;border:1px solid rgba(199,184,241,.5);}
   .ritem p{font-size:12.5px;line-height:1.45;color:#D9D4E8;}
   /* Método en una línea: lavanda suave */
-  .oneline{margin-top:42px;background:var(--paper-3);border:1px solid var(--line);border-radius:20px;padding:30px 34px;}
-  .oneline p{font-size:clamp(17px,2.3vw,23px);font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--ink);}
+  .oneline{margin-top:30px;}
+  .oneline p{font-size:clamp(15px,1.5vw,17px);font-weight:500;line-height:1.6;color:var(--muted);max-width:70ch;margin:0 auto;text-align:center;}
   .oneline p b{color:var(--lav-deep);font-weight:800;}
   @media(max-width:860px){.met-grid{grid-template-columns:1fr;gap:32px;}.report{position:static;}}
 
@@ -453,7 +466,7 @@
   .serv-head{max-width:640px;margin-bottom:0;}
   .serv-h{font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;font-weight:800;color:var(--ink);}
   .serv-h .hl{color:var(--lav-deep);}
-  .serv-lead{color:var(--ink-soft);font-size:17px;line-height:1.55;margin-top:16px;max-width:600px;}
+  .serv-lead{color:var(--muted);font-size:17px;line-height:1.55;margin-top:16px;max-width:600px;}
   .serv-stage{position:relative;width:100%;max-width:560px;margin:44px auto 0;aspect-ratio:1/1;}
   .serv-stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
   .serv-card{position:absolute;transform:translate(-50%,-50%);width:33%;max-width:190px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 15px;box-shadow:0 10px 26px rgba(67,48,117,.10);text-align:left;transition:.2s;}
@@ -501,7 +514,7 @@
         <h1>La rotación de tus modelos cuesta más de lo que <em>crees</em>.</h1>
         <p class="sub">En KOR ayudamos a los estudios webcam a entender <b>por qué se va su talento</b> y a construir las condiciones para que se quede.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="../02_scorecard/scorecard.html">Mide tu rotación gratis <span class="arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a>
+          <a class="btn btn-primary" href="scorecard.html">Mide tu rotación gratis <span class="arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a>
         </div>
       </div>
 
@@ -701,72 +714,34 @@
   <!-- ===== 03 · PROBLEMA ===== -->
   <section class="section problema" id="problema">
     <div class="wrap">
-      <div class="prob-top">
-        <span class="badge-pill">El problema</span>
-        <h2 class="prob-h"><span class="t1">La tensión que</span> <span class="t2"><img src="assets/KOR-mark.svg" alt="KOR" class="korwm"> resuelve.</span></h2>
-      </div>
+      <h2 class="prob-title">La tensión que <img src="assets/KOR-mark.svg" alt="KOR" class="korwm"> resuelve</h2>
 
-      <!-- Transformación: datos dispersos -> decisiones informadas -->
-      <div class="transform">
-        <div class="tcol left">
-          <div class="tlabel">De datos dispersos</div>
-          <div class="tsub">Señales sueltas que nadie conecta ni mide.</div>
-          <div class="scatter">
-            <span class="dust" style="width:10px;height:10px;top:6%;left:62%"></span>
-            <span class="dust" style="width:7px;height:7px;top:30%;left:72%"></span>
-            <span class="dust" style="width:8px;height:8px;top:52%;left:68%"></span>
-            <span class="dust" style="width:6px;height:6px;top:72%;left:56%"></span>
-            <span class="dust" style="width:9px;height:9px;top:92%;left:36%"></span>
-            <span class="dust" style="width:7px;height:7px;top:16%;left:30%"></span>
-            <div class="pnode" style="top:0%;left:3%"><span class="pd"></span><span>Se van a las pocas semanas</span></div>
-            <div class="pnode" style="top:20%;left:40%"><span class="pd"></span><span>Nadie sabe la causa real</span></div>
-            <div class="pnode" style="top:42%;left:1%"><span class="pd"></span><span>El costo de un rúm vacío no se mide</span></div>
-            <div class="pnode" style="top:63%;left:33%"><span class="pd"></span><span>Líderes sin herramientas</span></div>
-            <div class="pnode" style="top:85%;left:5%"><span class="pd"></span><span>Clima tenso que nadie aborda</span></div>
-          </div>
+      <!-- 6 problemas, 3 y 3, diseño sobrio a dos columnas -->
+      <div class="prob-split">
+        <span class="prob-node"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div class="pitem">
+          <div class="pico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+          <p>Modelos que ingresan motivadas y se van a las pocas semanas.</p>
         </div>
-
-        <div class="tcol right">
-          <div class="tlabel">A decisiones informadas</div>
-          <div class="tsub">KOR conecta esas señales en una lectura clara para decidir.</div>
-          <svg class="tree" viewBox="0 0 392 470" fill="none" aria-hidden="true">
-            <g stroke="#C7BBEC" stroke-width="2" stroke-linecap="round">
-              <path d="M196 72 V410"/>
-              <path d="M196 152 H300"/>
-              <path d="M300 152 V114"/>
-              <path d="M196 152 H100"/>
-              <path d="M100 152 V114"/>
-              <path d="M196 250 H312"/>
-              <path d="M312 250 V300"/>
-              <path d="M196 250 H92"/>
-              <path d="M196 330 H286"/>
-              <path d="M196 330 H120"/>
-              <path d="M120 330 V374"/>
-            </g>
-            <g stroke="#8A6FE8" stroke-width="3" stroke-linecap="round">
-              <path d="M196 152 H300 V114"/>
-              <path d="M196 250 H312 V300"/>
-            </g>
-            <g>
-              <!-- trunk -->
-              <circle cx="196" cy="72" r="9" fill="#fff"/><circle cx="196" cy="72" r="5" fill="#A58CF4"/>
-              <circle cx="196" cy="152" r="9" fill="#fff"/><circle cx="196" cy="152" r="5" fill="#A58CF4"/>
-              <circle cx="196" cy="250" r="9" fill="#fff"/><circle cx="196" cy="250" r="5" fill="#A58CF4"/>
-              <circle cx="196" cy="330" r="9" fill="#fff"/><circle cx="196" cy="330" r="5" fill="#A58CF4"/>
-              <circle cx="196" cy="410" r="9" fill="#fff"/><circle cx="196" cy="410" r="5" fill="#433075"/>
-              <!-- ramas -->
-              <circle cx="300" cy="152" r="9" fill="#fff"/><circle cx="300" cy="152" r="5" fill="#A58CF4"/>
-              <circle cx="300" cy="114" r="12" fill="none" stroke="#FFD0D0" stroke-width="2"/><circle cx="300" cy="114" r="9" fill="#fff"/><circle cx="300" cy="114" r="5" fill="#FF8B8B"/>
-              <circle cx="100" cy="152" r="9" fill="#fff"/><circle cx="100" cy="152" r="5" fill="#A58CF4"/>
-              <circle cx="100" cy="114" r="9" fill="#fff"/><circle cx="100" cy="114" r="5" fill="#433075"/>
-              <circle cx="312" cy="250" r="9" fill="#fff"/><circle cx="312" cy="250" r="5" fill="#A58CF4"/>
-              <circle cx="312" cy="300" r="9" fill="#fff"/><circle cx="312" cy="300" r="5" fill="#A58CF4"/>
-              <circle cx="92" cy="250" r="9" fill="#fff" stroke="#C7BBEC" stroke-width="1.5"/><circle cx="92" cy="250" r="4" fill="#fff" stroke="#A58CF4" stroke-width="2"/>
-              <circle cx="286" cy="330" r="9" fill="#fff"/><circle cx="286" cy="330" r="5" fill="#A58CF4"/>
-              <circle cx="120" cy="330" r="9" fill="#fff"/><circle cx="120" cy="330" r="5" fill="#A58CF4"/>
-              <circle cx="120" cy="374" r="9" fill="#fff"/><circle cx="120" cy="374" r="5" fill="#A58CF4"/>
-            </g>
-          </svg>
+        <div class="pitem">
+          <div class="pico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+          <p>Se asume que es por el pago, pero nadie conoce la verdadera causa.</p>
+        </div>
+        <div class="pitem">
+          <div class="pico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg></div>
+          <p>El estudio vive reclutando para reemplazar, en lugar de crecer.</p>
+        </div>
+        <div class="pitem">
+          <div class="pico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></div>
+          <p>Un rúm vacío cuesta, entre reconfigurar cuentas y perder usuarios, y nadie lo mide.</p>
+        </div>
+        <div class="pitem">
+          <div class="pico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div>
+          <p>Un clima tenso que todos notan y nadie aborda.</p>
+        </div>
+        <div class="pitem">
+          <div class="pico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <p>Monitores y líderes sin herramientas para sostener al equipo bajo presión.</p>
         </div>
       </div>
 
@@ -776,7 +751,7 @@
           <h3>¿Cuánto te cuesta hoy la rotación?</h3>
           <p>Mídelo gratis en 5 minutos, sin compartir datos de tus modelos.</p>
         </div>
-        <a class="btn btn-primary" href="../02_scorecard/scorecard.html">Mide tu rotación gratis <span class="arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a>
+        <a class="btn btn-primary" href="scorecard.html">Mide tu rotación gratis <span class="arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -853,7 +828,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Método <img src="assets/KOR-mark.svg" alt="KOR" class="korwm"></h2>
-        <p class="intro"><b>No es un dashboard. Es rigor.</b> Los números por sí solos no bajan tu rotación; lo que la cambia es cómo se piensa el problema antes, durante y después del dato. Ese es el trabajo de KOR:</p>
+        <p class="intro"><b>No es un dashboard. Es rigor.</b> Los números por sí solos no bajan tu rotación; lo hace cómo se piensa el problema. Ese es el trabajo de KOR:</p>
       </div>
 
       <div class="met-grid">
@@ -880,112 +855,54 @@
             <div class="carousel" id="chartCar">
               <div class="slide">
                 <div class="lbl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><line x1="8.2" y1="10.8" x2="15.8" y2="7.2"/><line x1="8.2" y1="13.2" x2="15.8" y2="16.8"/></svg> Mapa de hipótesis de rotación</div>
-                <svg class="rhmap" viewBox="245 118 582 556" xmlns="http://www.w3.org/2000/svg" font-family="Aileron,'Helvetica Neue',Arial,sans-serif" aria-hidden="true">
-                  <rect x="245" y="118" width="582" height="556" rx="16" fill="#FCFBFE"/>
+                <svg class="rhmap" viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" font-family="Aileron,'Helvetica Neue',Arial,sans-serif" aria-hidden="true">
                   <g stroke-linecap="round" fill="none">
-                    <path d="M470,210 C520,260 540,300 575,330" stroke="#FF8B8B" stroke-width="2.4" stroke-opacity=".55"/>
-                    <path d="M730,230 C660,270 610,300 575,330" stroke="#d9d5e6" stroke-width="1.8"/>
-                    <path d="M380,400 C470,370 520,350 575,335" stroke="#d9d5e6" stroke-width="1.8"/>
-                    <path d="M575,420 C575,390 575,360 575,338" stroke="#d9d5e6" stroke-width="1.8"/>
-                    <path d="M700,540 C650,490 610,450 578,425" stroke="#d9d5e6" stroke-width="1.8"/>
-                    <path d="M440,560 C410,500 390,450 382,408" stroke="#d9d5e6" stroke-width="1.8"/>
-                    <path d="M575,420 C500,415 440,410 388,404" stroke="#d9d5e6" stroke-width="1.8"/>
+                    <path d="M120,82 C200,110 260,130 322,145" stroke="#FF8B8B" stroke-width="2.4" stroke-opacity=".55"/>
+                    <path d="M330,62 C330,95 330,120 330,140" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".16"/>
+                    <path d="M540,82 C460,110 400,130 338,145" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".16"/>
+                    <path d="M120,220 C200,195 260,172 322,156" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".16"/>
+                    <path d="M330,240 C330,210 330,185 330,162" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".16"/>
+                    <path d="M540,220 C460,195 400,172 338,156" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".16"/>
                   </g>
-                  <g fill="#b3b0c0">
-                    <circle cx="575" cy="330" r="7"/><circle cx="592" cy="322" r="4"/><circle cx="560" cy="340" r="4"/>
-                    <circle cx="586" cy="342" r="3"/><circle cx="562" cy="320" r="3"/>
+                  <g fill="#8f8ba0">
+                    <circle cx="330" cy="150" r="7"/><circle cx="345" cy="143" r="4"/><circle cx="316" cy="158" r="4"/>
+                    <circle cx="341" cy="160" r="3"/><circle cx="318" cy="141" r="3"/>
                   </g>
-                  <text x="470" y="150" fill="#0D0D0D" font-size="15" font-weight="800" text-anchor="middle">Onboarding débil</text>
-                  <g fill="#FF8B8B" transform="translate(470,210)">
-                    <circle cx="0" cy="0" r="10"/><circle cx="20" cy="-8" r="6"/><circle cx="-18" cy="6" r="7"/><circle cx="10" cy="20" r="6"/>
-                    <circle cx="-12" cy="-18" r="6"/><circle cx="26" cy="10" r="5"/><circle cx="-26" cy="-2" r="6"/><circle cx="4" cy="-24" r="5"/>
-                    <circle cx="-20" cy="22" r="5"/><circle cx="22" cy="-22" r="5"/><circle cx="34" cy="-4" r="4"/><circle cx="-32" cy="14" r="4"/>
+                  <text x="120" y="34" fill="#F2EFFA" font-size="15" font-weight="800" text-anchor="middle">Onboarding débil</text>
+                  <g fill="#FF8B8B" transform="translate(120,82)">
+                    <circle cx="0" cy="0" r="9"/><circle cx="18" cy="-7" r="5"/><circle cx="-16" cy="6" r="6"/><circle cx="9" cy="17" r="5"/>
+                    <circle cx="-11" cy="-15" r="5"/><circle cx="23" cy="8" r="4"/><circle cx="-23" cy="-2" r="5"/><circle cx="3" cy="-21" r="4"/>
                   </g>
-                  <text x="730" y="170" fill="#0D0D0D" font-size="15" font-weight="800" text-anchor="middle">Liderazgo y clima</text>
-                  <g fill="#433075" transform="translate(730,230)">
-                    <circle cx="0" cy="0" r="9"/><circle cx="20" cy="-8" r="6"/><circle cx="-18" cy="6" r="7"/><circle cx="10" cy="20" r="6"/>
-                    <circle cx="-12" cy="-18" r="6"/><circle cx="26" cy="10" r="5"/><circle cx="-26" cy="-2" r="6"/><circle cx="4" cy="-24" r="5"/>
-                    <circle cx="-20" cy="22" r="5"/><circle cx="22" cy="-22" r="5"/><circle cx="-32" cy="12" r="4"/>
+                  <text x="330" y="22" fill="#F2EFFA" font-size="15" font-weight="800" text-anchor="middle">Liderazgo y clima</text>
+                  <g fill="#B9A9F7" transform="translate(330,62)">
+                    <circle cx="0" cy="0" r="9"/><circle cx="18" cy="-7" r="5"/><circle cx="-16" cy="6" r="6"/><circle cx="9" cy="17" r="5"/>
+                    <circle cx="-11" cy="-15" r="5"/><circle cx="23" cy="8" r="4"/><circle cx="-23" cy="-2" r="5"/>
                   </g>
-                  <text x="360" y="470" fill="#0D0D0D" font-size="15" font-weight="800" text-anchor="middle">Compensación percibida</text>
-                  <g fill="#A58CF4" transform="translate(380,400)">
-                    <circle cx="0" cy="0" r="9"/><circle cx="20" cy="-8" r="6"/><circle cx="-18" cy="6" r="7"/><circle cx="10" cy="20" r="6"/>
-                    <circle cx="-12" cy="-18" r="6"/><circle cx="26" cy="10" r="5"/><circle cx="-26" cy="-2" r="6"/><circle cx="4" cy="-24" r="5"/>
-                    <circle cx="-22" cy="22" r="5"/><circle cx="22" cy="-22" r="5"/>
+                  <text x="540" y="34" fill="#F2EFFA" font-size="15" font-weight="800" text-anchor="middle">Carga emocional</text>
+                  <g fill="#9E8BEC" transform="translate(540,82)">
+                    <circle cx="0" cy="0" r="9"/><circle cx="18" cy="-7" r="5"/><circle cx="-16" cy="6" r="6"/><circle cx="9" cy="17" r="5"/>
+                    <circle cx="-11" cy="-15" r="5"/><circle cx="23" cy="8" r="4"/><circle cx="-23" cy="-2" r="5"/><circle cx="3" cy="-21" r="4"/>
                   </g>
-                  <text x="575" y="498" fill="#0D0D0D" font-size="15" font-weight="800" text-anchor="middle">Carga emocional</text>
-                  <g fill="#9E8BEC" transform="translate(575,420)">
-                    <circle cx="0" cy="0" r="10"/><circle cx="20" cy="-8" r="6"/><circle cx="-18" cy="6" r="7"/><circle cx="10" cy="20" r="6"/>
-                    <circle cx="-12" cy="-18" r="6"/><circle cx="26" cy="10" r="5"/><circle cx="-26" cy="-2" r="6"/><circle cx="4" cy="-24" r="5"/>
-                    <circle cx="-20" cy="22" r="5"/><circle cx="22" cy="-22" r="5"/><circle cx="34" cy="-4" r="4"/><circle cx="-30" cy="16" r="4"/>
+                  <text x="120" y="278" fill="#F2EFFA" font-size="15" font-weight="800" text-anchor="middle">Compensación percibida</text>
+                  <g fill="#A58CF4" transform="translate(120,220)">
+                    <circle cx="0" cy="0" r="9"/><circle cx="18" cy="-7" r="5"/><circle cx="-16" cy="6" r="6"/><circle cx="9" cy="17" r="5"/>
+                    <circle cx="-11" cy="-15" r="5"/><circle cx="23" cy="8" r="4"/><circle cx="-23" cy="-2" r="5"/>
                   </g>
-                  <text x="700" y="612" fill="#0D0D0D" font-size="15" font-weight="800" text-anchor="middle">Turno nocturno</text>
-                  <g fill="#C9BCF9" transform="translate(700,540)">
-                    <circle cx="0" cy="0" r="9"/><circle cx="18" cy="-8" r="6"/><circle cx="-18" cy="6" r="6"/><circle cx="10" cy="18" r="5"/>
-                    <circle cx="-12" cy="-16" r="5"/><circle cx="24" cy="10" r="5"/><circle cx="-24" cy="-2" r="5"/><circle cx="4" cy="-22" r="4"/>
+                  <text x="330" y="288" fill="#F2EFFA" font-size="15" font-weight="800" text-anchor="middle">Turno nocturno</text>
+                  <g fill="#C9BCF9" transform="translate(330,240)">
+                    <circle cx="0" cy="0" r="9"/><circle cx="18" cy="-7" r="5"/><circle cx="-16" cy="6" r="6"/><circle cx="9" cy="17" r="5"/>
+                    <circle cx="-11" cy="-15" r="5"/><circle cx="23" cy="8" r="4"/><circle cx="-23" cy="-2" r="5"/>
                   </g>
-                  <text x="440" y="632" fill="#0D0D0D" font-size="15" font-weight="800" text-anchor="middle">Pagos tardíos</text>
-                  <g fill="#b3b0c0" transform="translate(440,560)">
-                    <circle cx="0" cy="0" r="8"/><circle cx="18" cy="-8" r="5"/><circle cx="-16" cy="6" r="6"/><circle cx="10" cy="16" r="5"/>
-                    <circle cx="-12" cy="-14" r="5"/><circle cx="22" cy="8" r="4"/><circle cx="-22" cy="-2" r="4"/>
+                  <text x="540" y="278" fill="#F2EFFA" font-size="15" font-weight="800" text-anchor="middle">Pagos tardíos</text>
+                  <g fill="#8f8ba0" transform="translate(540,220)">
+                    <circle cx="0" cy="0" r="8"/><circle cx="18" cy="-7" r="5"/><circle cx="-16" cy="6" r="6"/><circle cx="9" cy="16" r="5"/>
+                    <circle cx="-11" cy="-14" r="5"/><circle cx="22" cy="8" r="4"/><circle cx="-22" cy="-2" r="4"/>
                   </g>
-                  <g fill="#d8d4e4">
-                    <circle cx="320" cy="300" r="2.4"/><circle cx="540" cy="600" r="2.6"/><circle cx="620" cy="180" r="2.6"/>
-                    <circle cx="500" cy="330" r="2.2"/><circle cx="660" cy="380" r="2.2"/><circle cx="300" cy="250" r="3"/>
+                  <g fill="#d8d4e4" opacity=".55">
+                    <circle cx="225" cy="150" r="2.4"/><circle cx="435" cy="150" r="2.4"/><circle cx="60" cy="150" r="2.2"/>
+                    <circle cx="600" cy="150" r="2.2"/><circle cx="235" cy="45" r="2"/><circle cx="430" cy="255" r="2"/>
                   </g>
                 </svg>
-              </div>
-              <div class="slide">
-                <div class="lbl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 20v-6"/><path d="M12 20V4"/><path d="M18 20v-10"/></svg> Tableros · turno y permanencia</div>
-                <div class="dashcard">
-                  <div class="dashduo">
-                    <div>
-                      <div class="dtitle">Bajas por turno</div>
-                      <svg class="dashsvg" viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="14" y="78" width="26" height="40" rx="5" fill="#A58CF4"/>
-                        <rect x="52" y="52" width="26" height="66" rx="5" fill="#A58CF4"/>
-                        <rect x="90" y="20" width="26" height="98" rx="5" fill="#FF8B8B"/>
-                        <rect x="128" y="66" width="26" height="52" rx="5" fill="#A58CF4"/>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="dtitle">Permanencia/semana</div>
-                      <svg class="dashsvg" viewBox="0 0 190 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="6" y="26" width="18" height="92" rx="4" fill="#A58CF4"/>
-                        <rect x="36" y="46" width="18" height="72" rx="4" fill="#A58CF4"/>
-                        <rect x="66" y="66" width="18" height="52" rx="4" fill="#A58CF4"/>
-                        <rect x="96" y="80" width="18" height="38" rx="4" fill="#A58CF4"/>
-                        <rect x="126" y="91" width="18" height="27" rx="4" fill="#A58CF4"/>
-                        <rect x="156" y="98" width="18" height="20" rx="4" fill="#A58CF4"/>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="slide">
-                <div class="lbl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 20v-6"/><path d="M12 20V4"/><path d="M18 20v-10"/></svg> Tableros · monitor y causas</div>
-                <div class="dashcard">
-                  <div class="dashduo">
-                    <div>
-                      <div class="dtitle">Bajas por monitor</div>
-                      <svg class="dashsvg" viewBox="0 0 200 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="0" y="14" width="175" height="14" rx="7" fill="#FF8B8B"/>
-                        <rect x="0" y="42" width="128" height="14" rx="7" fill="#A58CF4"/>
-                        <rect x="0" y="70" width="88" height="14" rx="7" fill="#A58CF4"/>
-                        <rect x="0" y="98" width="54" height="14" rx="7" fill="#C9BCF9"/>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="dtitle">Causas por tema</div>
-                      <svg class="dashsvg" viewBox="0 0 200 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="0" y="14" width="188" height="14" rx="7" fill="#FF8B8B"/>
-                        <rect x="0" y="42" width="128" height="14" rx="7" fill="#A58CF4"/>
-                        <rect x="0" y="70" width="96" height="14" rx="7" fill="#A58CF4"/>
-                        <rect x="0" y="98" width="66" height="14" rx="7" fill="#C9BCF9"/>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
               </div>
               <div class="slide">
                 <div class="lbl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Ruta a seguir · quick wins vs. estructural</div>
@@ -1014,7 +931,7 @@
 
       <!-- Método en una línea -->
       <div class="oneline">
-        <p>Un mismo informe conecta las <b>señales</b>, las convierte en <b>hipótesis con peso</b> y aterriza en una <b>ruta priorizada</b>, cruzada con la voz de tus modelos. Así no adivinamos por qué se van: lo verificamos.</p>
+        <p>Conectamos las <b>señales dispersas</b>, las convertimos en <b>hipótesis fundamentadas</b> y las aterrizamos en una <b>ruta de acción priorizada</b>, contrastada con la voz de tus modelos. No adivinamos por qué se van: lo verificamos.</p>
       </div>
     </div>
   </section>
@@ -1039,11 +956,11 @@
                 <h3>Para ti y tu equipo de liderazgo</h3>
               </span>
             </div>
-            <div class="wcard"><h3>Más allá del dinero</h3><p>Reconocimiento, acompañamiento, liderazgo, bienestar y clima.</p></div>
-            <div class="wcard"><h3>El estudio que todas quieren</h3><p>Reputación que atrae y retiene talento.</p></div>
-            <div class="wcard"><h3>Los primeros 30 días</h3><p>Por qué las modelos se quedan (o se van) al arrancar.</p></div>
-            <div class="wcard"><h3>Liderar bajo presión</h3><p>Liderazgo y gestión emocional en entornos exigentes.</p></div>
-            <div class="wcard"><h3>Lo que el dinero no retiene</h3><p>Reconocimiento, pertenencia y permanencia.</p></div>
+            <div class="wcard"><h3>Más allá del dinero</h3><p>Entiende qué mantiene o hace salir a tu talento, más allá del pago.</p></div>
+            <div class="wcard"><h3>El estudio que todas quieren</h3><p>Un estudio con buena reputación atrae y retiene más talento.</p></div>
+            <div class="wcard"><h3>Los primeros 30 días</h3><p>Retén a las modelos nuevas justo donde más se pierden: al arrancar.</p></div>
+            <div class="wcard"><h3>Liderar bajo presión</h3><p>Para líderes y coordinadores: sostener al equipo sin caer en el control.</p></div>
+            <div class="wcard"><h3>Lo que el dinero no retiene</h3><p>Qué necesita sentir una modelo para quedarse: reconocimiento y pertenencia.</p></div>
           </div>
           <button class="rnav rprev gone" aria-label="Talleres anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg></button>
           <button class="rnav rnext" aria-label="Ver más talleres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button>
@@ -1062,11 +979,11 @@
                 <h3>Formación para tu talento</h3>
               </span>
             </div>
-            <div class="wcard"><h3>Modelos que se distinguen</h3><p>Marca personal sin dejar de ser auténticas.</p></div>
-            <div class="wcard"><h3>¿Qué busca el público?</h3><p>Entender al usuario sin tomárselo personal.</p></div>
+            <div class="wcard"><h3>Modelos que se distinguen</h3><p>Construir una marca personal sin dejar de ser auténticas.</p></div>
+            <div class="wcard"><h3>¿Qué busca el público?</h3><p>Entender al usuario para no tomarse el trabajo de forma personal.</p></div>
             <div class="wcard"><h3>El arte de enganchar</h3><p>La conexión emocional, no la apariencia, sostiene los ingresos.</p></div>
-            <div class="wcard"><h3>Audiencias que regresan</h3><p>Psicología aplicada a la fidelización.</p></div>
-            <div class="wcard"><h3>Manejo emocional de métricas</h3><p>Tolerancia a la frustración y mentalidad de crecimiento.</p></div>
+            <div class="wcard"><h3>Audiencias que regresan</h3><p>Fidelizar usuarios y crear comunidad con psicología aplicada.</p></div>
+            <div class="wcard"><h3>Manejo emocional de métricas</h3><p>Separar el valor personal de los resultados del día.</p></div>
           </div>
           <button class="rnav rprev gone" aria-label="Talleres anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg></button>
           <button class="rnav rnext" aria-label="Ver más talleres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button>
@@ -1096,8 +1013,8 @@
 
         <div class="nos-copy">
           <h3>Somos un equipo de psicología organizacional con formación en gestión del talento humano y especialistas en la industria camming.</h3>
-          <p>Detrás de KOR hay <b>rigor psicológico</b>, <b>análisis del comportamiento con datos</b> y <b>conocimiento real del sector</b>. Esa mezcla es lo que nos deja ver lo que una consultoría generalista no ve.</p>
-          <p class="nos-origin">Todo inició con una conversación entre compañeros: una inquietud compartida sobre una población que la psicología organizacional ignoraba por completo. De ahí llegaron más reuniones, más preguntas y más entendimiento de lo que en verdad ocurre dentro de los estudios webcam colombianos. Así nació esta consultoría.</p>
+          <p>Detrás de KOR hay <b>rigor psicológico</b>, <b>análisis del comportamiento con datos</b> y <b>conocimiento real del sector</b>. Esa mezcla es lo que nos permite ver lo que una consultoría generalista no ve.</p>
+          <p class="nos-origin">Laura, psicóloga y esp. en gestión del talento humano, trabaja en la industria como psicóloga clínica desde hace tres años. Juan, analista de conducta y esp. en la industria camming, por su parte, lleva dos años realizando intervención y acompañamiento con modelos de distintos países de Latinoamérica. Al compartir lo que cada uno observaba en sus procesos individuales, entendieron una realidad que la psicología organizacional había ignorado por completo: la de los estudios webcam. De esa conversación, y de muchas preguntas, nació esta consultoría.</p>
         </div>
       </div>
 
