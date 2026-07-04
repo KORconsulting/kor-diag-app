@@ -353,7 +353,7 @@
   /* ruta a seguir (quick wins vs. estructural) */
   .route{display:flex;flex-direction:column;gap:9px;padding-top:2px;}
   .ritem{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:11px;padding:10px 12px;}
-  .ritem .chip{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-top:1px;}
+  .ritem .chip{flex:none;min-width:98px;text-align:center;white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-top:1px;}
   .ritem .chip.qw{background:var(--lav);color:#1a1430;}
   .ritem .chip.st{background:transparent;color:#C7B8F1;border:1px solid rgba(199,184,241,.5);}
   .ritem p{font-size:12.5px;line-height:1.45;color:#D9D4E8;}
@@ -451,7 +451,7 @@
   .mvcard .mvic .ico{width:22px;height:22px;}
   .mvcard .mvk{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lav-deep);margin-bottom:10px;}
   .mvcard p{font-size:15px;color:var(--ink-soft);line-height:1.58;}
-  @media(max-width:860px){.nos-grid{grid-template-columns:1fr;gap:34px;}.nos-media{aspect-ratio:16/10;max-width:520px;}.mv-grid{grid-template-columns:1fr;}}
+  @media(max-width:860px){.nos-grid{grid-template-columns:1fr;gap:34px;}.nos-media{aspect-ratio:1/1;max-width:460px;}.nos-media img{object-position:center bottom;}.mv-grid{grid-template-columns:1fr;}}
 
   /* ===== 07 · CTA FINAL ===== */
   .cta-final{background:transparent;}
