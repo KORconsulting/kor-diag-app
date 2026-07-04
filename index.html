@@ -55,6 +55,7 @@
            border-radius:999px;padding:11px 20px;display:inline-flex;align-items:center;gap:8px;transition:.15s;}
   .nav-cta:hover{background:#9579f0;}
   @media(max-width:860px){.nav nav{display:none;}}
+  @media(max-width:600px){.nav-cta{display:none;}.nav{justify-content:center;}}
 
   /* ===== HERO ===== */
   .hero{position:relative;overflow:hidden;}
@@ -300,6 +301,13 @@
   .carousel.drag{cursor:grabbing;user-select:none;}
   .carousel .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;}
   #chartCar .slide{min-height:166px;display:flex;flex-direction:column;}
+  /* Móvil: el mapa+ruta del informe se apilan (sin carrusel) para no dejar hueco vacío */
+  @media(max-width:600px){
+    #chartCar{display:block;overflow:visible;height:auto;}
+    #chartCar .slide{width:100%;min-height:0;margin-bottom:14px;}
+    #chartCar .slide:last-child{margin-bottom:0;}
+    #chartCar + .cdots{display:none;}
+  }
   #quoteCar .slide{display:flex;align-items:center;min-height:52px;}
   .cdots{display:flex;gap:6px;justify-content:center;margin-top:14px;}
   .cdots.q{margin-top:10px;}
@@ -727,7 +735,7 @@
 
         <div class="vcard">
           <h3>Confidencialidad real con las modelos</h3>
-          <p>Hablan con un tercero independiente. Eso revela lo que a un jefe nunca le dirían, y es lo que de verdad explica la rotación.</p>
+          <p>Al hablar con un tercero independiente, las modelos cuentan lo que nunca le dirían a su jefe. Ahí aparece la causa real de la rotación.</p>
           <span class="vnum" aria-hidden="true">03</span>
         </div>
 
@@ -792,7 +800,7 @@
       <div class="serv-head">
         <span class="badge-pill">El servicio</span>
         <h2 class="serv-h">KOR es una <span class="hl">consultoría de diagnóstico.</span></h2>
-        <p class="serv-lead">No somos una plataforma que instalas ni una app que configuras. Somos consultoría especializada en rotación de talento y medición de clima.</p>
+        <p class="serv-lead">No somos una plataforma que instalas, ni una app que configuras. Somos consultoría especializada en rotación de talento y medición de clima.</p>
       </div>
 
       <div class="serv-stage">
