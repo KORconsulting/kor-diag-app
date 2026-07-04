@@ -12,10 +12,10 @@
   @font-face{font-family:'Aileron';src:url('assets/fonts/Aileron-Black.otf') format('opentype');font-weight:800;font-display:swap;}
 
   :root{
-    /* ===== Paleta CLARA ===== */
     --paper:#FAFAFA; --paper-2:#F1ECFC;
     --ink:#0D0D0D; --ink-soft:#332d44; --muted:#5f5c6b; --soft:#3b3947;
     --lav:#A58CF4; --lav-deep:#433075; --lav-soft:#ECE6FB;
+    --eerie:#0D0D0D;
     --line:rgba(22,20,40,.12);
     /* Triada semántica — rellenos */
     --estr:#A58CF4; --info:#9E8BEC; --inex:#FF8B8B;
@@ -28,19 +28,49 @@
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:18px 18px 70px}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 18px 70px}
   header.top{text-align:center;padding:20px 0 4px}
   header.top .logo{height:34px;width:auto}
   .barra{width:42px;height:3px;background:var(--lav);margin:14px auto 0;border-radius:2px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:16px 0;box-shadow:0 22px 50px -34px rgba(40,30,90,.4)}
-  h1{font-size:1.6rem;line-height:1.12;margin:0 0 12px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
-  h2{font-size:1.22rem;margin:0 0 8px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
-  p.lead{font-size:1rem;margin:0 0 14px;color:var(--soft)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:16px 0;box-shadow:0 22px 50px -34px rgba(40,30,90,.4)}
+  h1{font-size:1.7rem;line-height:1.1;margin:0 0 12px;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+  h2{font-size:1.24rem;margin:0 0 8px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+  p.lead{font-size:1.02rem;margin:0 0 14px;color:var(--soft)}
   .nota,.micro{font-size:.85rem;color:var(--muted)}
+  .eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lav-deep);background:var(--lav-soft);border-radius:99px;padding:5px 13px;margin-bottom:14px}
   button{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:13px 24px;transition:.15s}
-  .btn-primario{background:var(--lav-deep);color:#fff} .btn-primario:hover{background:#51408a;transform:translateY(-1px)}
+  .btn-primario{background:var(--lav-deep);color:#fff;display:inline-flex;align-items:center;gap:8px} .btn-primario:hover{background:#51408a;transform:translateY(-1px)}
+  .btn-primario span.mini{font-weight:600;opacity:.7;font-size:.85em}
   .btn-sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
   .btn-sec:hover{border-color:var(--lav-deep);color:var(--lav-deep)}
+  .row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+  label.f{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px;color:var(--soft)}
+  input[type=text]{width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;font:inherit}
+  input[type=text]:focus{outline:none;border-color:var(--lav-deep);box-shadow:0 0 0 3px rgba(165,140,244,.25)}
+
+  /* ===== PANTALLA 1 · CALCULADORA (gancho) ===== */
+  .calc-grid{display:grid;grid-template-columns:1fr .92fr;gap:26px;align-items:stretch;margin-top:6px}
+  .calc-inputs{display:flex;flex-direction:column;gap:15px}
+  .cfield label{display:block;font-size:.9rem;font-weight:600;color:var(--soft);margin-bottom:9px;line-height:1.4}
+  .cfield .cval{color:var(--lav-deep);font-weight:800}
+  .cfield input[type=range]{width:100%;accent-color:var(--lav-deep);height:20px}
+  /* Panel de salida oscuro (calca el CTA de la web) */
+  .calc-out{position:relative;overflow:hidden;background:var(--eerie);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:0 30px 60px -36px rgba(40,30,90,.7)}
+  .calc-out::before{content:"";position:absolute;left:50%;top:-40%;width:120%;height:120%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(165,140,244,.34),rgba(165,140,244,0) 72%)}
+  .cout-block{position:relative;z-index:1;text-align:center}
+  .cout-label{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B9B3C6}
+  .cout-num{font-size:2.1rem;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.02em;margin-top:4px}
+  .cout-num.big{font-size:2.5rem;color:var(--lav)}
+  .cout-sub{font-size:.82rem;color:#B9B3C6;margin-top:3px}
+  .cout-div{position:relative;z-index:1;height:1px;background:rgba(255,255,255,.14);margin:16px 8px}
+  .honesty{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .honesty details{display:inline}
+  .calc-cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+  .wa-soft{font-size:.9rem;font-weight:600;color:var(--lav-deep);text-decoration:none;border-bottom:1px solid rgba(67,48,117,.3);padding-bottom:1px}
+  .wa-soft:hover{border-color:var(--lav-deep)}
+  details{margin-top:6px} summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+
+  /* ===== PANTALLA 2 · DIAGNÓSTICO ===== */
   .progress{height:7px;background:rgba(22,20,40,.08);border-radius:99px;overflow:hidden;margin-bottom:18px}
   .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),#7B5FE0);width:0;transition:width .3s}
   .qnum{color:var(--lav-deep);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
@@ -48,50 +78,109 @@
   .nivel{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff;transition:.14s;text-align:left;width:100%}
   .nivel:hover{border-color:var(--estr-bd);background:var(--estr-bg)}
   .nivel .nopt{font-size:.95rem;color:var(--soft)}
-  .nivel .ntit{font-weight:700;font-size:.95rem;display:block}
-  .nivel .ncrit{font-size:.88rem;color:var(--muted);margin-top:2px;display:block}
-  .nivel.sel-0{border-color:var(--inex-bd);background:var(--inex-bg)} .ntit.t0{color:var(--inex-tx)}
-  .nivel.sel-1{border-color:var(--info-bd);background:var(--info-bg)} .ntit.t1{color:var(--info-tx)}
-  .nivel.sel-2{border-color:var(--estr-bd);background:var(--estr-bg)} .ntit.t2{color:var(--estr-tx)}
+  .nivel.sel-0{border-color:var(--inex-bd);background:var(--inex-bg)}
+  .nivel.sel-1{border-color:var(--info-bd);background:var(--info-bg)}
+  .nivel.sel-2{border-color:var(--estr-bd);background:var(--estr-bg)}
   .prio{margin-top:8px;font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center}
   .prio input{accent-color:var(--lav-deep)}
-  .row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
-  label.f{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px;color:var(--soft)}
-  select,input[type=text]{width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;font:inherit}
-  select:focus,input[type=text]:focus{outline:none;border-color:var(--lav-deep);box-shadow:0 0 0 3px rgba(165,140,244,.25)}
-  select option{background:#fff;color:var(--ink)}
-  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:4px 13px;border-radius:99px;color:var(--ink);margin-bottom:8px}
+
+  /* ===== PANTALLA 3 · RESULTADO ===== */
+  /* Hero perfil */
+  .res-hero{position:relative;overflow:hidden;background:var(--eerie);color:#fff;border:none}
+  .res-hero::before{content:"";position:absolute;left:50%;top:-45%;width:120%;height:130%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(165,140,244,.30),rgba(165,140,244,0) 72%)}
+  .res-hero>*{position:relative;z-index:1}
+  .res-hero .pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 13px;border-radius:99px;color:var(--eerie);margin-bottom:12px}
   .pill.bad{background:var(--inex)} .pill.mid{background:var(--info)} .pill.good{background:var(--estr)}
-  /* Gráfica de distribución (barra apilada) */
-  .distbar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:16px 0 0;border:1px solid var(--line);background:rgba(22,20,40,.05)}
-  .distbar i{display:block;height:100%}
-  .distbar i{background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(0,0,0,.05))}
+  .res-hero h2{color:#fff;font-size:1.55rem;margin:0 0 8px}
+  .res-hero p.verdict{color:#D7D3E0;font-size:.98rem;margin:0}
+  /* Medidor de madurez */
+  .meter{margin-top:20px}
+  .meter-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:#B9B3C6;margin-bottom:8px}
+  .meter-head b{color:#fff;font-size:1.05rem;font-weight:800}
+  .meter-track{position:relative;height:12px;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,var(--inex) 0%,var(--inex) 35%,var(--info) 35%,var(--info) 70%,var(--estr) 70%,var(--estr) 100%)}
+  .meter-mark{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--eerie);transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .meter-zones{display:flex;justify-content:space-between;font-size:.68rem;color:#8f8ba0;margin-top:7px}
+
+  /* Banda de dinero (recap) */
+  .money-band{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .money-cell{padding:18px 20px;text-align:center}
+  .money-cell:first-child{border-right:1px solid var(--line)}
+  .money-cell .ml{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .money-cell .mn{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin-top:3px}
+  .money-cell .mn.rate{color:var(--inex-tx)} .money-cell .mn.cost{color:var(--lav-deep)}
+  .money-cell .ms{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+  /* Distribución */
+  .distbar{display:flex;height:18px;border-radius:99px;overflow:hidden;margin:4px 0 14px;border:1px solid var(--line);background:rgba(22,20,40,.05)}
+  .distbar i{display:block;height:100%;background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(0,0,0,.05))}
   .distbar .s-estr{background-color:var(--estr)} .distbar .s-info{background-color:var(--info)} .distbar .s-inex{background-color:var(--inex)}
-  .resumen{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
-  .rcard{flex:1 1 0;min-width:110px;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:#fff}
-  .rcard .n{font-size:28px;font-weight:800} .rcard .l{font-size:.8rem;color:var(--muted);margin-top:2px}
-  .res{border-left:3px solid var(--line);padding:10px 0 10px 16px;margin:12px 0}
-  .res.l0{border-color:var(--inex)} .res.l1{border-color:var(--info)} .res.l2{border-color:var(--estr)}
-  .res h3{margin:0 0 4px;font-size:1rem;color:var(--ink)} .res p{margin:0;color:var(--soft);font-size:.92rem}
-  .star{color:var(--lav-deep);font-weight:700}
-  .profile{background:var(--paper-2);border-color:var(--estr-bd)}
-  .cruce{background:var(--info-bg);border-color:var(--info-bd);border-left:4px solid var(--info)}
-  .bignum{font-size:34px;font-weight:800;color:var(--lav-deep);margin:6px 0;letter-spacing:-.02em}
-  .calc .field{margin:16px 0} .calc .val{color:var(--lav-deep);font-weight:700}
-  .calc input[type=range]{width:100%;accent-color:var(--lav-deep)}
-  details{margin-top:10px} summary{cursor:pointer;color:var(--muted);font-size:.88rem}
-  .cta{background:var(--paper-2);border-color:var(--estr-bd);text-align:center}
+  .resumen{display:flex;gap:10px;flex-wrap:wrap}
+  .rcard{flex:1 1 0;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:#fff}
+  .rcard .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+  .rcard .n{font-size:26px;font-weight:800} .rcard .l{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+  /* Focos (por dónde empezar) */
+  .sec-title{display:flex;align-items:center;gap:10px;margin:4px 0 4px}
+  .sec-title h2{margin:0}
+  .foco{border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:16px 18px;margin-top:12px;background:#fff}
+  .foco.l0{border-left-color:var(--inex)} .foco.l1{border-left-color:var(--info)} .foco.l2{border-left-color:var(--estr)}
+  .foco.top{background:var(--paper-2);box-shadow:0 16px 40px -30px rgba(67,48,117,.6)}
+  .foco .fhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .foco h3{margin:0;font-size:1.05rem;color:var(--ink)}
+  .foco .rank{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lav-deep);background:var(--lav-soft);border-radius:99px;padding:3px 10px}
+  .foco p{margin:0;color:var(--soft);font-size:.95rem}
+  .badge{font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+  .badge.l0{color:var(--inex-tx);background:var(--inex-bg);border:1px solid var(--inex-bd)}
+  .badge.l1{color:var(--info-tx);background:var(--info-bg);border:1px solid var(--info-bd)}
+  .badge.l2{color:var(--estr-tx);background:var(--estr-bg);border:1px solid var(--estr-bd)}
+  .star{color:var(--lav-deep);font-weight:800}
+
+  /* Cruce de realidad */
+  .cruce{background:var(--info-bg);border:1px solid var(--info-bd);border-left:4px solid var(--info)}
+  .cruce .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:4px 13px;border-radius:99px;color:var(--eerie);background:var(--info);margin-bottom:8px}
+
+  /* Lista de los 10 procesos */
+  .proc-list{display:flex;flex-direction:column;gap:0}
+  .proc-row{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+  .proc-row:first-child{border-top:none}
+  .proc-badge-col{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:96px}
+  .proc-num{font-size:.72rem;font-weight:800;color:var(--muted)}
+  .proc-row h4{margin:0 0 4px;font-size:.98rem;color:var(--ink)}
+  .proc-row p{margin:0;font-size:.9rem;color:var(--soft)}
+
+  /* CTA final */
+  .cta{position:relative;overflow:hidden;background:var(--eerie);border:none;text-align:center}
+  .cta::before{content:"";position:absolute;left:50%;top:-45%;width:120%;height:130%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(165,140,244,.30),rgba(165,140,244,0) 72%)}
+  .cta::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent 80%);mask-image:radial-gradient(closest-side,#000,transparent 80%)}
+  .cta>*{position:relative;z-index:1}
+  .cta h2{color:#fff}
+  .cta p{color:#C9C7D2}
+  .cta .micro{color:#A8A6B5}
+  .cta .btn-sec{background:transparent;color:#D7D3E0;border-color:rgba(255,255,255,.28)}
+  .cta .btn-sec:hover{border-color:var(--lav);color:var(--lav)}
+  a.wa{display:inline-flex;align-items:center;gap:9px;background:var(--lav);color:var(--eerie);text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:700;margin:8px 6px 0;box-shadow:0 18px 40px -16px rgba(165,140,244,.6)}
+  a.wa:hover{background:#b6a3f7}
   .hidden{display:none}
-  a.wa{display:inline-flex;align-items:center;gap:9px;background:var(--lav-deep);color:#fff;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:700;margin:8px 6px 0}
-  a.wa:hover{background:#51408a}
+
+  @media(max-width:680px){
+    .calc-grid{grid-template-columns:1fr}
+    .money-band{grid-template-columns:1fr}
+    .money-cell:first-child{border-right:none;border-bottom:1px solid var(--line)}
+    .cout-num.big{font-size:2.2rem}
+  }
   @media print{
     .no-print{display:none!important}
     body{background:#fff;color:#0D0D0D}
     .card{background:#fff!important;border:1px solid #ddd;box-shadow:none}
-    h1,h2,.res h3{color:#0D0D0D!important}
-    p.lead{color:#333} .nota,.micro,.res p,.rcard .l,.nivel .nopt{color:#555}
-    .bignum{color:#433075!important} .qnum,.star{color:#433075!important}
-    a.wa{color:#fff}
+    .res-hero,.res-hero h2{background:#fff!important;color:#0D0D0D!important}
+    .res-hero p.verdict{color:#333!important}
+    .res-hero::before{display:none}
+    .meter-head,.meter-head b{color:#0D0D0D!important}
+    h1,h2,h3,h4{color:#0D0D0D!important}
+    .cta::before,.cta::after{display:none!important}
+    .cta p,.cta .micro{color:#333!important}
+    .cta .btn-sec{color:#0D0D0D!important;border-color:#ddd!important}
+    a.wa{background:#433075!important;color:#fff!important}
   }
 </style>
 </head>
@@ -99,37 +188,60 @@
 <div class="wrap">
   <header class="top"><img src="assets/KOR-mark.svg" alt="KOR Consulting" class="logo"><div class="barra"></div></header>
 
-  <!-- INTRO -->
-  <div id="intro" class="card">
-    <h1>¿Por qué se te van las modelos?</h1>
-    <p class="lead">Una mirada rápida a cómo funciona hoy tu estudio y a tus focos reales de riesgo de rotación. Son 10 preguntas y te toma unos 3 minutos.</p>
+  <!-- ===== PANTALLA 1 · CALCULADORA (gancho) ===== -->
+  <div id="calc" class="card">
+    <div class="eyebrow">Diagnóstico de rotación · KOR</div>
+    <h1>¿Cuánto te está costando la rotación?</h1>
+    <p class="lead">Ajusta estos datos a tu realidad, o juega con el ejemplo. El cálculo ocurre solo en tu pantalla: nada se envía ni se guarda.</p>
+
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="cfield"><label>Modelos activas hoy: <span class="cval" id="vAct">15</span></label><input type="range" id="iAct" min="1" max="80" value="15"></div>
+        <div class="cfield"><label>Modelos que se van al año: <span class="cval" id="vSal">12</span></label><input type="range" id="iSal" min="1" max="60" value="12"></div>
+        <div class="cfield"><label>Semanas con la silla vacía, hasta encontrar reemplazo: <span class="cval" id="vVac">2</span></label><input type="range" id="iVac" min="0" max="12" value="2"></div>
+        <div class="cfield"><label>Semanas de adaptación de una modelo nueva: <span class="cval" id="vAdap">4</span></label><input type="range" id="iAdap" min="1" max="16" value="4"></div>
+        <div class="cfield"><label>Lo que le queda al estudio por modelo al mes, ya descontado el split y las comisiones de plataforma: <span class="cval" id="vAporte">1.000.000</span></label><input type="range" id="iAporte" min="100000" max="10000000" step="100000" value="1000000"></div>
+        <div class="cfield"><label>Durante esas semanas de adaptación rinde, en promedio, ~<span class="cval" id="vRampa">50</span>% de una con experiencia.</label><input type="range" id="iRampa" min="10" max="100" value="50"></div>
+      </div>
+
+      <div class="calc-out">
+        <div class="cout-block">
+          <div class="cout-label">Tu rotación aproximada</div>
+          <div class="cout-num" id="outRate">~80%</div>
+          <div class="cout-sub">de tu equipo al año</div>
+        </div>
+        <div class="cout-div"></div>
+        <div class="cout-block">
+          <div class="cout-label">Te puede estar costando</div>
+          <div class="cout-num big" id="outCost">—</div>
+          <div class="cout-sub">al año · ≈ <span id="outPer">—</span> por cada salida</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="micro honesty">
+      Estimación conservadora con TUS supuestos, no es un dato del sector.
+      <details><summary>¿Cómo se calcula?</summary><span class="micro">Aporte semanal = aporte mensual ÷ 4,33. Costo por salida = (semanas con silla vacía × aporte semanal) + (semanas de adaptación × aporte semanal × (100% − lo que rinde la nueva)). Costo al año = costo por salida × modelos que se van al año. La rotación = modelos que se van al año ÷ activas.</span></details>
+    </p>
+
+    <div class="calc-cta">
+      <button class="btn-primario" onclick="goBridge()">Ahora entiende por qué pasa <span class="mini">· Hacer el diagnóstico (3 min)</span></button>
+      <a class="wa-soft" href="https://wa.me/573045688505?text=Hola%2C%20vi%20el%20costo%20de%20mi%20rotaci%C3%B3n%20en%20la%20calculadora%20de%20K%C3%93R%20y%20quiero%20hablar." target="_blank" rel="noopener">o habla directo con KOR</a>
+    </div>
+  </div>
+
+  <!-- ===== PUENTE ===== -->
+  <div id="bridge" class="card hidden">
+    <div class="eyebrow">Paso 2 · el diagnóstico</div>
+    <h2>Ese número no es mala suerte. Tiene causas.</h2>
+    <p class="lead">La rotación se explica por cómo funcionan 10 procesos de tu estudio. En unos 3 minutos ves cuáles te están drenando modelos y por dónde empezar.</p>
     <p class="nota">Es una autoevaluación: refleja tu propia mirada y sirve como punto de partida, no como diagnóstico. Tus respuestas se quedan en este dispositivo; nada se envía.</p>
     <label class="f" for="nombreEstudio">Nombre de tu estudio (opcional, para tu resumen)</label>
     <input type="text" id="nombreEstudio" placeholder="Ej. Estudio Norte">
-    <div class="row"><button class="btn-primario" onclick="start()">Empezar diagnóstico</button></div>
+    <div class="row"><button class="btn-sec" onclick="backToCalc()">Atrás</button><button class="btn-primario" onclick="startQuiz()">Empezar diagnóstico</button></div>
   </div>
 
-  <!-- CONTEXT -->
-  <div id="context" class="card hidden">
-    <div class="qnum">Antes de empezar · opcional</div>
-    <h2>Para estimar tu rotación</h2>
-    <p class="nota">Puedes saltarlo. Sirve solo para personalizar tu resultado. Nada se guarda.</p>
-    <label class="f">¿Cuántas modelos hay activas hoy?</label>
-    <select id="cActivas">
-      <option value="">Prefiero no decir</option>
-      <option value="3">1 a 5</option><option value="10">6 a 15</option>
-      <option value="28">16 a 40</option><option value="50">Más de 40</option>
-    </select>
-    <label class="f">En los últimos 6 meses, ¿más o menos cuántas se han ido?</label>
-    <select id="cSalidas">
-      <option value="">No llevo la cuenta</option>
-      <option value="0">Ninguna</option><option value="2">1 a 3</option>
-      <option value="7">4 a 10</option><option value="14">Más de 10</option>
-    </select>
-    <div class="row"><button class="btn-sec" onclick="goQuestions()">Saltar</button><button class="btn-primario" onclick="goQuestions()">Continuar</button></div>
-  </div>
-
-  <!-- QUESTIONS -->
+  <!-- ===== DIAGNÓSTICO ===== -->
   <div id="quiz" class="card hidden">
     <div class="progress"><i id="bar"></i></div>
     <div class="qnum" id="qnum"></div>
@@ -142,7 +254,7 @@
     </div>
   </div>
 
-  <!-- RESULTS -->
+  <!-- ===== RESULTADO ===== -->
   <div id="results" class="hidden"></div>
 </div>
 
@@ -212,14 +324,37 @@ const PROFILES = [
    txt:"Tienes procesos formalizados; vas adelante del sector. Pero estructura no es lo mismo que efectividad: el riesgo es asumir que tener procesos equivale a que funcionen. La pregunta que un diagnóstico responde es cuáles de tus procesos de verdad están reteniendo y cuáles solo existen en el papel."}
 ];
 
+const LVL_LABEL = ["Por empezar","A tu manera","Con proceso"];
+
 let answers = new Array(PROCESSES.length).fill(null);
 let priority = new Array(PROCESSES.length).fill(false);
 let cur = 0;
+let calcState = {act:15, sal:12, vac:2, adap:4, aporte:1000000, rampa:50, rate:80, per:0, anio:0};
 const $ = id => document.getElementById(id);
 
-function start(){ $('intro').classList.add('hidden'); $('context').classList.remove('hidden'); }
-function goQuestions(){ $('context').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); }
+/* ---------- Navegación ---------- */
+function goBridge(){ $('calc').classList.add('hidden'); $('bridge').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function backToCalc(){ $('bridge').classList.add('hidden'); $('calc').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
+function startQuiz(){ $('bridge').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); window.scrollTo({top:0,behavior:'smooth'}); }
 
+/* ---------- Calculadora de apertura ---------- */
+function fmt(n){ return Math.round(n).toLocaleString('es-CO'); }
+function fmtShort(n){ if(n>=1000000) return '$'+(n/1000000).toFixed(n>=10000000?0:1)+'M'; if(n>=1000) return '$'+Math.round(n/1000)+'K'; return '$'+Math.round(n); }
+function updCalc(){
+  const act=+$('iAct').value, sal=+$('iSal').value, vac=+$('iVac').value, adap=+$('iAdap').value, ap=+$('iAporte').value, ra=+$('iRampa').value/100;
+  $('vAct').textContent=act; $('vSal').textContent=sal; $('vVac').textContent=vac; $('vAdap').textContent=adap; $('vAporte').textContent=fmt(ap); $('vRampa').textContent=Math.round(ra*100);
+  const rate = Math.round(sal/act*100);
+  const apSem = ap/4.33;
+  const per = (vac*apSem)+(adap*apSem*(1-ra));
+  const anio = per*sal;
+  $('outRate').textContent = "~"+rate+"%";
+  $('outCost').textContent = "~ $"+fmt(anio);
+  $('outPer').textContent = fmtShort(per);
+  calcState = {act, sal, vac, adap, aporte:ap, rampa:Math.round(ra*100), rate, per, anio};
+}
+function bindCalc(){ ['iAct','iSal','iVac','iAdap','iAporte','iRampa'].forEach(id=>$(id).addEventListener('input',updCalc)); updCalc(); }
+
+/* ---------- Diagnóstico ---------- */
 function render(){
   const p = PROCESSES[cur];
   $('qnum').textContent = "Proceso " + (cur+1) + " de " + PROCESSES.length + " · " + p.n;
@@ -232,113 +367,111 @@ function render(){
   p.o.forEach((txt,i)=>{
     const b = document.createElement('button');
     b.className = "nivel" + (answers[cur]===i ? " sel-"+i : "");
-    b.innerHTML = '<span class="ncont"><span class="nopt">'+txt+'</span></span>';
+    b.innerHTML = '<span class="nopt">'+txt+'</span>';
     b.onclick = ()=>{ answers[cur]=i; render(); };
     box.appendChild(b);
   });
 }
 function togglePrio(){ priority[cur] = $('prioChk').checked; }
 function next(){ if(answers[cur]===null){ alert("Elige una opción para continuar."); return; } if(cur<PROCESSES.length-1){cur++; render(); window.scrollTo({top:0,behavior:'smooth'});} else { finish(); } }
-function prev(){ if(cur>0){cur--; render(); window.scrollTo({top:0,behavior:'smooth'});} }
+function prev(){ if(cur>0){cur--; render(); window.scrollTo({top:0,behavior:'smooth'}); } }
 
+/* ---------- Resultado ---------- */
 function finish(){
   $('quiz').classList.add('hidden');
   const total = answers.reduce((a,b)=>a+b,0);
   const profile = PROFILES.find(p=>total<=p.max);
-  let nEstr=answers.filter(x=>x===2).length, nInfo=answers.filter(x=>x===1).length, nInex=answers.filter(x=>x===0).length;
+  const nEstr=answers.filter(x=>x===2).length, nInfo=answers.filter(x=>x===1).length, nInex=answers.filter(x=>x===0).length;
   const order = PROCESSES.map((p,i)=>({i,lvl:answers[i]})).sort((a,b)=>a.lvl-b.lvl);
   const focos = order.filter(x=>x.lvl<2).slice(0,3);
   const focosList = focos.length?focos:order.slice(0,3);
   const nombre = $('nombreEstudio').value.trim();
+  const markPos = Math.max(3, Math.min(97, total/20*100));
 
-  let html = '<div class="card profile">';
+  let html = '';
+
+  /* 1 · HERO PERFIL + MEDIDOR */
+  html += '<div class="card res-hero">';
   html += '<span class="pill '+profile.cls+'">Perfil: '+profile.name+'</span>';
-  html += '<h2>'+(nombre?('Resumen de '+nombre):'Estos son tus focos de riesgo de rotación')+'</h2>';
-  html += '<p class="micro">Puntaje de madurez: '+total+' / 20</p>';
-  html += '<p style="margin:10px 0 0">'+profile.txt+'</p>';
-  html += '<div class="distbar">'+
+  html += '<h2>'+(nombre?('Resumen de '+nombre):'Tu punto de partida frente a la rotación')+'</h2>';
+  html += '<p class="verdict">'+profile.txt+'</p>';
+  html += '<div class="meter"><div class="meter-head"><span>Madurez de tus procesos</span><b>'+total+' / 20</b></div>'+
+          '<div class="meter-track"><i class="meter-mark" style="left:'+markPos+'%"></i></div>'+
+          '<div class="meter-zones"><span>Por instinto</span><span>En construcción</span><span>Estructurado</span></div></div>';
+  html += '</div>';
+
+  /* 2 · BANDA DE DINERO (recap de la calculadora) */
+  html += '<div class="card" style="padding:0;overflow:hidden"><div class="money-band">'+
+          '<div class="money-cell"><div class="ml">Tu rotación</div><div class="mn rate">~'+calcState.rate+'%</div><div class="ms">de tu equipo al año</div></div>'+
+          '<div class="money-cell"><div class="ml">Te puede costar</div><div class="mn cost">~ $'+fmt(calcState.anio)+'</div><div class="ms">al año, con tus supuestos</div></div>'+
+          '</div></div>';
+
+  /* 3 · DISTRIBUCIÓN */
+  html += '<div class="card"><div class="sec-title"><h2>Cómo se reparten tus 10 procesos</h2></div>'+
+          '<div class="distbar">'+
             (nEstr?'<i class="s-estr" style="width:'+(nEstr*10)+'%"></i>':'')+
             (nInfo?'<i class="s-info" style="width:'+(nInfo*10)+'%"></i>':'')+
-            (nInex?'<i class="s-inex" style="width:'+(nInex*10)+'%"></i>':'')+'</div>';
-  html += '<div class="resumen">'+rcard(nEstr,"con proceso definido","var(--estr-tx)")+rcard(nInfo,"a tu manera","var(--info-tx)")+rcard(nInex,"por empezar","var(--inex-tx)")+'</div></div>';
+            (nInex?'<i class="s-inex" style="width:'+(nInex*10)+'%"></i>':'')+'</div>'+
+          '<div class="resumen">'+
+            rcard(nInex,"Por empezar","var(--inex)","var(--inex-tx)")+
+            rcard(nInfo,"A tu manera","var(--info)","var(--info-tx)")+
+            rcard(nEstr,"Con proceso","var(--estr)","var(--estr-tx)")+
+          '</div></div>';
 
-  const activas = parseFloat($('cActivas').value);
-  const salidas6 = parseFloat($('cSalidas').value);
-  let salidasAnio = 12;
-  if(!isNaN(salidas6)) salidasAnio = salidas6*2;
-  if(!isNaN(activas)&&!isNaN(salidas6)&&activas>0){
-    const rate = Math.round((salidas6*2)/activas*100);
-    html += '<div class="card"><h2>Tu rotación aproximada</h2><div class="bignum">~'+rate+'% al año</div>'+
-      '<p class="micro">Estimado con tus rangos ('+salidas6+' salidas en 6 meses sobre ~'+activas+' activas). Cada salida implica recaptar, reinducir y sostener una silla improductiva durante el arranque.</p></div>';
-  }
+  /* 4 · POR DÓNDE EMPEZAR (focos) */
+  html += '<div class="card"><div class="sec-title"><h2>Por dónde empezar</h2></div>'+
+          '<p class="nota" style="margin:0 0 6px">Tus focos de mayor riesgo de rotación, del más urgente al menos.</p>';
+  focosList.forEach((x,idx)=>{
+    const p=PROCESSES[x.i];
+    const st=priority[x.i]?' <span class="star" title="Lo que más te preocupa">★</span>':'';
+    const rank = idx===0 ? '<span class="rank">Foco #1</span>' : '';
+    html += '<div class="foco l'+x.lvl+(idx===0?' top':'')+'">'+
+              '<div class="fhead">'+rank+'<h3>'+p.n+st+'</h3><span class="badge l'+x.lvl+'">'+LVL_LABEL[x.lvl]+'</span></div>'+
+              '<p>'+p.m[x.lvl]+'</p></div>';
+  });
+  html += '</div>';
 
-  // --- Cruce de realidad: auto-imagen alta vs señales que no encajan ---
+  /* 5 · CRUCE DE REALIDAD */
   const altoAuto = total >= 14;
-  const ciegoFuga = Math.min(answers[4], answers[9]) <= 1; // retención (5) y desvinculación (10)
-  let salidasLabel = "";
-  if(salidas6===2) salidasLabel="entre 1 y 3 modelos";
-  else if(salidas6===7) salidasLabel="entre 4 y 10 modelos";
-  else if(salidas6===14) salidasLabel="más de 10 modelos";
+  const ciegoFuga = Math.min(answers[4], answers[9]) <= 1;
   let cruceParts = [];
-  if(altoAuto && !isNaN(salidas6) && salidas6>=4){
-    cruceParts.push('Marcaste la mayoría de tus procesos como definidos, pero tú mismo reportas que se fueron <b>'+salidasLabel+'</b> en los últimos 6 meses. Si la estructura estuviera frenando la rotación, no estarías perdiendo a tantas. Una de dos: o los procesos no operan como crees, o la causa real de la fuga está en un punto que esta autoevaluación no alcanza a ver.');
+  if(altoAuto && calcState.rate>=40 && calcState.sal>=4){
+    cruceParts.push('Marcaste la mayoría de tus procesos como definidos, pero tu propia rotación estimada es de <b>~'+calcState.rate+'% al año</b>. Si la estructura estuviera frenando la fuga, no estarías perdiendo a tantas. Una de dos: o los procesos no operan como crees, o la causa real está en un punto que esta autoevaluación no alcanza a ver.');
   }
   if(altoAuto && ciegoFuga){
     cruceParts.push('Te calificas organizado en casi todo, pero marcaste que <b>no registras o no conoces con certeza por qué renuncian</b> tus modelos. Ahí la estructura no te protege: tienes orden, no inteligencia sobre la fuga. Es justo el punto donde "estructurado" deja de significar "efectivo".');
   }
   if(cruceParts.length){
-    html += '<div class="card cruce">'+
-      '<span class="pill" style="background:var(--info)">Una señal que no encaja</span>'+
+    html += '<div class="card cruce"><span class="pill">Una señal que no encaja</span>'+
       '<h2>Tu puntaje dice una cosa; tus números, otra</h2>'+
-      cruceParts.map(p=>'<p style="margin:0 0 10px">'+p+'</p>').join('')+
+      cruceParts.map(p=>'<p style="margin:0 0 10px;color:var(--soft)">'+p+'</p>').join('')+
       '<p class="micro">No es un castigo a tu puntaje: es el tipo de punto ciego que un diagnóstico en sitio existe para detectar.</p></div>';
   }
 
-  html += '<div class="card"><h2>Tu diagnóstico, proceso por proceso</h2>';
-  focosList.forEach(x=>{ const p=PROCESSES[x.i]; const st=priority[x.i]?' <span class="star">★</span>':''; html += '<div class="res l'+x.lvl+'"><h3>'+p.n+st+'</h3><p>'+p.m[x.lvl]+'</p></div>'; });
-  html += '<details><summary>Ver los 10 procesos</summary>';
-  PROCESSES.forEach((p,i)=>{ const st=priority[i]?' <span class="star">★</span>':''; html += '<div class="res l'+answers[i]+'"><h3>'+p.n+st+'</h3><p>'+p.m[answers[i]]+'</p></div>'; });
-  html += '</details>';
-  if(priority.some(x=>x)){ const pr=PROCESSES.filter((p,i)=>priority[i]).map(p=>p.n); html += '<p class="micro" style="margin-top:8px">★ Señalaste como lo que más te preocupa: <b>'+pr.join('; ')+'</b>.</p>'; }
-  html += '</div>';
+  /* 6 · LOS 10 PROCESOS (detalle escaneable) */
+  html += '<div class="card"><div class="sec-title"><h2>Tu diagnóstico, proceso por proceso</h2></div><div class="proc-list">';
+  PROCESSES.forEach((p,i)=>{
+    const st=priority[i]?' <span class="star">★</span>':'';
+    html += '<div class="proc-row">'+
+              '<div class="proc-badge-col"><span class="proc-num">'+(i+1<10?'0':'')+(i+1)+'</span><span class="badge l'+answers[i]+'">'+LVL_LABEL[answers[i]]+'</span></div>'+
+              '<div><h4>'+p.n+st+'</h4><p>'+p.m[answers[i]]+'</p></div>'+
+            '</div>';
+  });
+  html += '</div></div>';
 
-  html += calcHTML(salidasAnio);
-
+  /* 7 · CTA */
   html += '<div class="card cta"><h2>¿Quieres saber qué hacer con esto?</h2>'+
-    '<p style="margin:0 0 6px">Estos son tus 2-3 focos. En una conversación de 30 minutos los interpretamos juntos y vemos por dónde conviene empezar.</p>'+
+    '<p style="margin:0 0 6px">Ya viste tu costo y tus focos. En una conversación de 30 minutos los interpretamos juntos y vemos por dónde conviene empezar.</p>'+
     '<a class="wa" href="https://wa.me/'+WHATSAPP+'/?text='+encodeURIComponent(MSG_AGENDA)+'" target="_blank" rel="noopener">Agendar conversación por WhatsApp</a>'+
     '<button class="btn-sec no-print" style="margin-top:8px" onclick="window.print()">Imprimir / Guardar PDF</button>'+
     '<p class="micro" style="margin-top:14px">Este diagnóstico es un punto de partida, no reemplaza un diagnóstico profesional en sitio.</p></div>';
 
-  const r=$('results'); r.innerHTML=html; r.classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); bindCalc();
+  const r=$('results'); r.innerHTML=html; r.classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function rcard(n,label,color){ return '<div class="rcard"><div class="n" style="color:'+color+'">'+n+'</div><div class="l">'+label+'</div></div>'; }
+function rcard(n,label,dot,color){ return '<div class="rcard"><div class="n" style="color:'+color+'"><span class="dot" style="background:'+dot+'"></span>'+n+'</div><div class="l">'+label+'</div></div>'; }
 
-function calcHTML(salidasAnio){
-  return '<div class="card calc"><h2>¿Cuánto te puede estar costando la rotación?</h2>'+
-   '<p class="micro">Ajusta los números a tu realidad —o juega con el ejemplo—. Nada se guarda ni se envía: el cálculo ocurre solo en tu pantalla.</p>'+
-   '<div class="field"><label class="f">Modelos que se van al año: <span class="val" id="vSal">'+salidasAnio+'</span></label><input type="range" id="iSal" min="1" max="60" value="'+salidasAnio+'"></div>'+
-   '<div class="field"><label class="f">Semanas en conseguir y dejar lista a una reemplazo: <span class="val" id="vSem">3</span></label><input type="range" id="iSem" min="1" max="12" value="3"></div>'+
-   '<div class="field"><label class="f">Aporte mensual promedio de una modelo al estudio (en tu moneda): <span class="val" id="vAporte">1.000.000</span></label><input type="range" id="iAporte" min="100000" max="10000000" step="100000" value="1000000"></div>'+
-   '<div class="field"><label class="f">En sus primeras semanas, una modelo nueva rinde alrededor del <span class="val" id="vRampa">50</span>% de lo que rinde una con experiencia.</label><input type="range" id="iRampa" min="10" max="100" value="50"></div>'+
-   '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">'+
-     '<p class="micro">Estimación conservadora con TUS supuestos (no es un dato del sector):</p>'+
-     '<div class="bignum" id="costOut">—</div><p class="micro" id="costPer"></p>'+
-     '<details><summary>¿Cómo se calcula?</summary><p class="micro">Aporte semanal = aporte mensual ÷ 4,33. Costo por salida = (semanas con silla vacía × aporte semanal) + (semanas de adaptación × aporte semanal × (100% − lo que rinde la nueva)). Costo al año = costo por salida × modelos que se van al año.</p></details>'+
-     '<p class="micro" style="margin-top:10px"><b>En un diagnóstico</b> lo calculamos con tus datos reales y desglosado por causa.</p></div></div>';
-}
-
-function fmt(n){ return Math.round(n).toLocaleString('es-CO'); }
-function bindCalc(){
-  function upd(){
-    const sal=+$('iSal').value, sem=+$('iSem').value, ap=+$('iAporte').value, ra=+$('iRampa').value/100;
-    $('vSal').textContent=sal; $('vSem').textContent=sem; $('vAporte').textContent=fmt(ap); $('vRampa').textContent=Math.round(ra*100);
-    const apSem=ap/4.33; const per=(sem*apSem)+(sem*apSem*(1-ra)); const anio=per*sal;
-    $('costOut').textContent="~ "+fmt(anio)+" al año"; $('costPer').textContent="≈ "+fmt(per)+" por cada salida.";
-  }
-  ['iSal','iSem','iAporte','iRampa'].forEach(id=>$(id).addEventListener('input',upd)); upd();
-}
+bindCalc();
 </script>
 </body>
 </html>
