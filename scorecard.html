@@ -37,7 +37,8 @@
   h2{font-size:1.24rem;margin:0 0 8px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
   p.lead{font-size:1.02rem;margin:0 0 14px;color:var(--soft)}
   .nota,.micro{font-size:.85rem;color:var(--muted)}
-  .eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lav-deep);background:var(--lav-soft);border-radius:99px;padding:5px 13px;margin-bottom:14px}
+  .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--lav-deep);margin-bottom:14px}
+  .eyebrow::before{content:"";width:3px;height:15px;border-radius:2px;flex:none;background:linear-gradient(180deg,var(--lav),var(--lav-deep))}
   button{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:13px 24px;transition:.15s}
   .btn-primario{background:var(--lav-deep);color:#fff;display:inline-flex;align-items:center;gap:8px} .btn-primario:hover{background:#51408a;transform:translateY(-1px)}
   .btn-primario span.mini{font-weight:600;opacity:.7;font-size:.85em}
@@ -141,7 +142,7 @@
 
   /* Lista de los 10 procesos */
   .proc-list{display:flex;flex-direction:column;gap:0}
-  .proc-row{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+  .proc-row{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
   .proc-row:first-child{border-top:none}
   .proc-badge-col{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:96px}
   .proc-num{font-size:.72rem;font-weight:800;color:var(--muted)}
