@@ -340,6 +340,7 @@ function startQuiz(){ $('bridge').classList.add('hidden'); $('quiz').classList.r
 
 /* ---------- Calculadora de apertura ---------- */
 function fmt(n){ return Math.round(n).toLocaleString('es-CO'); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtShort(n){ if(n>=1000000) return '$'+(n/1000000).toFixed(n>=10000000?0:1)+'M'; if(n>=1000) return '$'+Math.round(n/1000)+'K'; return '$'+Math.round(n); }
 function updCalc(){
   const act=+$('iAct').value, sal=+$('iSal').value, vac=+$('iVac').value, adap=+$('iAdap').value, ap=+$('iAporte').value, ra=+$('iRampa').value/100;
@@ -386,7 +387,7 @@ function finish(){
   const order = PROCESSES.map((p,i)=>({i,lvl:answers[i]})).sort((a,b)=>a.lvl-b.lvl);
   const focos = order.filter(x=>x.lvl<2).slice(0,3);
   const focosList = focos.length?focos:order.slice(0,3);
-  const nombre = $('nombreEstudio').value.trim();
+  const nombre = esc($('nombreEstudio').value.trim());
   const markPos = Math.max(3, Math.min(97, total/20*100));
 
   let html = '';
