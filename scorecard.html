@@ -80,6 +80,20 @@
   .wa-soft:hover{border-color:var(--lav-deep)}
   details{margin-top:6px} summary{cursor:pointer;color:var(--muted);font-size:.85rem}
 
+  /* ===== Bloque estático citable (GEO/SEO) ===== */
+  .calc-explica{margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+  .calc-explica h2{font-size:1.12rem;margin:0 0 10px}
+  .calc-explica p{color:var(--soft);font-size:.98rem;margin:0 0 12px}
+  .explica-list{margin:0 0 14px;padding-left:20px;color:var(--soft);font-size:.98rem}
+  .explica-list li{margin-bottom:8px}
+  .explica-list i{color:var(--lav-deep);font-style:normal;background:var(--lav-soft);padding:1px 5px;border-radius:5px}
+  .explica-ej{background:var(--lav-soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:6px}
+  .explica-ej-tag{font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--lav-deep);margin-bottom:10px}
+  .explica-ej p{color:var(--ink-soft);margin:0 0 10px}
+  .explica-calc{margin:0 0 10px;padding-left:20px;color:var(--ink-soft);font-size:.94rem}
+  .explica-calc li{margin-bottom:5px}
+  .explica-ej .micro{margin:0}
+
   /* ===== PANTALLA 2 · DIAGNÓSTICO ===== */
   .progress{height:7px;background:rgba(22,20,40,.08);border-radius:99px;overflow:hidden;margin-bottom:18px}
   .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),#7B5FE0);width:0;transition:width .3s}
@@ -233,15 +247,35 @@
       </div>
     </div>
 
-    <p class="micro honesty">
-      Estimación conservadora con TUS supuestos, no es un dato del sector.
-      <details><summary>¿Cómo se calcula?</summary><span class="micro">Aporte semanal = aporte mensual ÷ 4,33. Costo por salida = (semanas con silla vacía × aporte semanal) + (semanas de adaptación × aporte semanal × (100% − lo que rinde la nueva)). Costo al año = costo por salida × modelos que se van al año. La rotación = modelos que se van al año ÷ activas.</span></details>
-    </p>
+    <p class="micro honesty">Estimación conservadora con TUS supuestos, no es un dato del sector.</p>
 
     <div class="calc-cta">
       <button class="btn-primario" onclick="goBridge()">Ahora entiende por qué pasa <span class="mini">· Hacer el diagnóstico (3 min)</span></button>
       <a class="wa-soft" href="https://wa.me/573045688505?text=Hola%2C%20vi%20el%20costo%20de%20mi%20rotaci%C3%B3n%20en%20la%20calculadora%20de%20K%C3%93R%20y%20quiero%20hablar." target="_blank" rel="noopener">o habla directo con KOR</a>
     </div>
+
+    <section class="calc-explica">
+      <h2>¿Cómo se calcula el costo de la rotación de modelos webcam?</h2>
+      <p>El costo de la rotación es el dinero que un estudio deja de recibir cada vez que una modelo se va y hay que reemplazarla. No es solo la comisión que deja de generar: se compone de dos partes que esta calculadora suma.</p>
+      <ol class="explica-list">
+        <li><b>La silla vacía.</b> Las semanas que el rúm queda sin producir mientras se encuentra un reemplazo. Se calcula como <i>semanas con la silla vacía × aporte semanal</i>, donde el aporte semanal es lo que le queda al estudio por modelo al mes dividido entre 4,33.</li>
+        <li><b>La curva de adaptación.</b> Una modelo nueva no rinde igual que una con experiencia durante sus primeras semanas. Se calcula como <i>semanas de adaptación × aporte semanal × (100% − lo que rinde la nueva)</i>.</li>
+      </ol>
+      <p>El <b>costo por salida</b> es la suma de esas dos partes. El <b>costo al año</b> multiplica ese costo por salida por el número de modelos que se van en el año. La <b>tasa de rotación</b> es, de forma aproximada, las modelos que se van al año divididas entre las activas.</p>
+
+      <div class="explica-ej">
+        <div class="explica-ej-tag">Ejemplo ilustrativo · supuestos, no un dato del sector</div>
+        <p>Un estudio con <b>15 modelos activas</b> que pierde <b>12 al año</b> (rotación ≈ 80%), con una silla vacía de <b>2 semanas</b>, una adaptación de <b>4 semanas</b> a la mitad del rendimiento, y un aporte neto de <b>$1.000.000</b> por modelo al mes:</p>
+        <ul class="explica-calc">
+          <li>Aporte semanal = 1.000.000 ÷ 4,33 ≈ <b>$230.900</b></li>
+          <li>Silla vacía = 2 × 230.900 ≈ $461.900</li>
+          <li>Adaptación = 4 × 230.900 × 50% ≈ $461.900</li>
+          <li>Costo por salida ≈ <b>$923.800</b></li>
+          <li>Costo al año = 923.800 × 12 ≈ <b>$11 millones</b></li>
+        </ul>
+        <p class="micro">Los números cambian con la realidad de cada estudio. La calculadora los recalcula con tus propios datos, en tu pantalla, sin guardar nada.</p>
+      </div>
+    </section>
   </div>
 
   <!-- ===== PUENTE ===== -->
@@ -490,3 +524,4 @@ bindCalc();
 </script>
 </body>
 </html>
+<!-- rev2 -->
