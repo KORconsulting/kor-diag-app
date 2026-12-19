@@ -103,10 +103,7 @@
   }
 
   /* ===== HERO ===== */
-  .hero{position:relative;overflow:hidden;background:#808080;}
-  .hero h1 em{color:#FAFAFA;}
-  .hero p.sub{color:#141414;}
-  .hero .hs-l{color:#141414;}
+  .hero{position:relative;overflow:hidden;}
   .hero::before{content:"";position:absolute;inset:0;z-index:0;display:none;
     background:
       radial-gradient(48% 22% at 85% 22%, rgba(159,159,159,.45), transparent),
@@ -120,7 +117,7 @@
   .hero h1{font-weight:900;font-size:clamp(36px,5.4vw,62px);line-height:1.02;letter-spacing:-.025em;color:var(--ink);}
   .hero h1 em{font-style:normal;color:var(--lav-deep);}
   .hero p.sub{font-size:18px;color:var(--muted);max-width:48ch;margin:22px 0 32px;font-weight:400;}
-  .hero p.sub b{font-weight:700;color:#0D0D0D;}
+  .hero p.sub b{font-weight:700;color:var(--ink);}
   .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
   .btn{font-weight:700;font-size:15px;border-radius:999px;padding:15px 26px;display:inline-flex;align-items:center;gap:11px;cursor:pointer;border:1.5px solid transparent;transition:.15s;}
   .btn-primary{background:var(--lav-deep);color:#fff;box-shadow:0 14px 30px -12px rgba(62,62,62,.5);}
@@ -215,7 +212,7 @@
   .hs-l{font-size:13px;color:var(--muted);}
   .sub-2{margin-top:-14px;font-size:16px;}
   .hero-photo{margin:0;}
-  .hero-photo img{width:100%;height:auto;display:block;border-radius:0;background:none;object-fit:contain;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 70%,transparent);mask-composite:intersect;}
+  .hero-photo img{width:100%;height:auto;display:block;border-radius:0;background:none;object-fit:contain;}
 
   /* ===== SECCIONES (encabezado común) ===== */
   .section{padding:90px 0;}
@@ -683,7 +680,7 @@
       </div>
 
       <figure class="hero-photo">
-        <img src="assets/equipo-pared.png" alt="Laura Cardona y Juan David Rojas, cofundadores de KOR Consulting">
+        <img src="assets/equipo-cut.png" alt="Laura Cardona y Juan David Rojas, cofundadores de KOR Consulting">
       </figure>
     </div>
   </section>
