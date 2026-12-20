@@ -10,13 +10,10 @@ alter table public.solicitudes
   add column if not exists pagina text,
   add column if not exists user_agent text;
 
--- Cada solicitud nueva debe traer las dos aceptaciones en verdadero.
--- "not valid" evita revisar filas antiguas que no tienen estos campos.
-do $$
-begin
-  if not exists (select 1 from pg_constraint where conname = 'solicitudes_aceptacion_chk') then
-    alter table public.solicitudes
-      add constraint solicitudes_aceptacion_chk
-      check (acepta_terminos is true and acepta_privacidad is true) not valid;
-  end if;
-end $$;
+-- Impide solo que llegue una aceptación marcada como falsa.
+-- Vacío (null) se permite para que el formulario publicado hoy siga guardando.
+-- El formulario nuevo siempre envía true.
+alter table public.solicitudes drop constraint if exists solicitudes_aceptacion_chk;
+alter table public.solicitudes
+  add constraint solicitudes_aceptacion_chk
+  check (acepta_terminos is not false and acepta_privacidad is not false);
