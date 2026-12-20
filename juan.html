@@ -16,15 +16,21 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 header.top img{height:34px;display:block;}
 header.top nav{display:flex;gap:30px;font-size:16px;color:#333;}
 header.top nav a:hover{color:#000;}
-.hero{padding:70px 0 90px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;}
+.hero{padding:70px 0 52px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
 .hero .eyebrow{font-weight:400;font-size:20px;margin:0 0 8px;}
 .hero h1{font-weight:400;font-size:clamp(56px,7vw,104px);line-height:1;letter-spacing:-.02em;margin:0;color:#000;}
 .hero .lead{font-weight:300;font-size:19px;line-height:1.6;color:#333;margin:0 0 30px;}
 .btn{display:inline-flex;align-items:center;gap:10px;background:#0D0D0D;color:#fff;border-radius:999px;padding:16px 30px;font-size:17px;font-weight:600;}
 .btn:hover{background:#000;}
+.btn-fx{transition:background-color .6s cubic-bezier(.4,0,.2,1),color .6s cubic-bezier(.4,0,.2,1);}
+.btn-fx .arr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:1.1em;height:1.2em;overflow:hidden;}
+.btn-fx .arr-i{display:block;line-height:1;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.btn-fx .arr::before{content:"\2197";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;transform:translate(-1.3em,1.3em);transition:transform .6s cubic-bezier(.4,0,.2,1);}
+@media (hover:hover){.btn-fx:hover{background:#E4E4E4;color:#0D0D0D;}.btn-fx:hover .arr-i{transform:translate(1.3em,-1.3em);}.btn-fx:hover .arr::before{transform:translate(0,0);}}
+@media (prefers-reduced-motion:reduce){.btn-fx,.btn-fx .arr-i,.btn-fx .arr::before{transition:none;}}
 .band{background:#E6E6E6;}
-.band .photo{max-width:1180px;margin:0 auto;padding:70px 32px 0;}
-.band img{display:block;width:100%;height:auto;border-radius:18px;}
+.band .photo{max-width:none;margin:0;padding:0;overflow:hidden;}
+.band img{display:block;width:100%;height:auto;border-radius:0;filter:grayscale(1);margin:-38px 0;}
 .exp{background:#F3F3F3;padding:110px 0 100px;}
 .exp .kicker{font-size:17px;display:flex;align-items:center;gap:12px;margin:0 0 20px;}
 .exp .kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#0D0D0D;}
@@ -35,10 +41,15 @@ header.top nav a:hover{color:#000;}
 .row:last-child{border-bottom:1px solid #DADADA;}
 .row h3{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 8px;color:#000;}
 .row .when{font-weight:300;font-size:16px;color:#777;margin:0;}
+.row .year{font-weight:300;font-size:15px;color:#999;margin:4px 0 0;}
 .row .what{font-weight:300;font-size:17px;line-height:1.55;color:#333;margin:0;}
 .tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;}
-.tags span{background:#E4E4E4;border-radius:999px;padding:8px 18px;font-size:15px;}
-.cta{padding:110px 0 120px;text-align:center;}
+.exp.edu{padding-top:0;padding-bottom:0;}
+.row.solo{grid-template-columns:1fr;padding:24px 0;}
+.row.solo h3{margin:0;}
+.tags span{background:#E4E4E4;border-radius:999px;padding:8px 18px;font-size:15px;transition:background .35s ease,color .35s ease;}
+@media (hover:hover){.row:hover .tags span{background:#0D0D0D;color:#FFFFFF;}}
+.cta{padding:120px 0;text-align:center;}
 .cta h2{font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1.08;letter-spacing:-.02em;margin:0 0 30px;color:#000;}
 footer.foot{background:#F3F3F3;border-top:1px solid #DADADA;padding:34px 0;font-size:14px;color:#555;}
 footer.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
@@ -64,11 +75,11 @@ footer.foot a:hover{color:#000;}
   <section class="hero">
     <div>
       <p class="eyebrow">Hola, soy</p>
-      <h1>Juan David Rojas</h1>
+      <h1>Juan</h1>
     </div>
     <div>
-      <p class="lead">Psicólogo con sede en Cali, Colombia. Tallerista desde hace 6 años con niños, niñas y adolescentes, y cofundador de KOR, donde diseñamos talleres de salud mental y sexualidad.</p>
-      <a class="btn" href="https://wa.me/573045688505?text=Hola%20Juan%2C%20quiero%20conversar%20contigo." target="_blank" rel="noopener">Hablemos <span aria-hidden="true">&#8599;</span></a>
+      <p class="lead">Psicólogo con sede en Cali, Colombia. Tallerista desde hace 6 años y cofundador de KOR, donde diseñamos talleres de salud mental y sexualidad.</p>
+      <a class="btn btn-fx" href="https://wa.me/573045688505?text=Hola%20Juan%2C%20quiero%20conversar%20contigo." target="_blank" rel="noopener">Hablemos <span class="arr" aria-hidden="true"><span class="arr-i">&#8599;</span></span></a>
     </div>
   </section>
 </div>
@@ -83,31 +94,57 @@ footer.foot a:hover{color:#000;}
       <p>Trabajo en salud mental, sexualidad y desarrollo humano, con grupos de la industria webcam, empresas, instituciones educativas y familias.</p>
     </div>
     <div class="row">
-      <div><h3>Cofundador de KOR</h3><p class="when">Cali, Colombia</p></div>
+      <div><h3>Cofundador de KOR</h3><p class="when">Cali, Colombia</p><p class="year">2026</p></div>
       <p class="what">Diseño de talleres y consultoría organizacional para estudios webcam, empresas e instituciones.</p>
       <div class="tags"><span>Consultoría</span><span>Talleres</span></div>
     </div>
     <div class="row">
-      <div><h3>Tallerista</h3><p class="when">Desde hace 6 años</p></div>
-      <p class="what">Facilitación de talleres con niños, niñas y adolescentes.</p>
+      <div><h3>Psicólogo</h3><p class="when">Pineapple Support</p><p class="year">2025 – 2026</p></div>
+      <p class="what">Acompañamiento psicológico y facilitación de talleres de educación sexual con modelos webcam de Latinoamérica.</p>
+      <div class="tags"><span>Sexualidad</span><span>Ética afirmativa</span></div>
+    </div>
+    <div class="row">
+      <div><h3>Psicólogo</h3><p class="when">Secretaría de Salud Departamental</p><p class="year">2026</p></div>
+      <p class="what">Talleres de fortalecimiento socioemocional, promoción de la salud mental y prevención del riesgo psicosocial en el Valle del Cauca.</p>
+      <div class="tags"><span>Salud mental</span><span>Comunidad</span></div>
+    </div>
+    <div class="row">
+      <div><h3>Tallerista</h3><p class="when">Secretaría de Educación Distrital</p><p class="year">2024 – 2026</p></div>
+      <p class="what">Diseño y facilitación de talleres de educación sexual integral, diversidad y prevención de violencias con estudiantes, docentes y familias.</p>
       <div class="tags"><span>Educación</span><span>Adolescencia</span></div>
     </div>
     <div class="row">
-      <div><h3>Psicólogo</h3><p class="when">Cali, Colombia</p></div>
-      <p class="what">Formación de pregrado en psicología, con enfoque en salud mental y desarrollo humano.</p>
-      <div class="tags"><span>Psicología</span></div>
+      <div><h3>Consultor</h3><p class="when">Sector empresarial</p><p class="year">2022 – 2023</p></div>
+      <p class="what">Diseño e implementación de programas de capacitación, bienestar laboral y fortalecimiento del clima organizacional.</p>
+      <div class="tags"><span>Bienestar</span><span>Talento humano</span></div>
     </div>
     <div class="row">
-      <div><h3>Certificación</h3><p class="when">Resolución 1350</p></div>
-      <p class="what">Certificado en el ABC de la Resolución 1350.</p>
-      <div class="tags"><span>Normativa</span></div>
+      <div><h3>Psicólogo</h3><p class="when">Secretaría de Seguridad y Justicia</p><p class="year">2020 – 2021</p></div>
+      <p class="what">Diseño de talleres de justicia restaurativa, reparación simbólica y resocialización con adolescentes y adultos privados de la libertad.</p>
+      <div class="tags"><span>Justicia restaurativa</span><span>Reinserción</span></div>
     </div>
+  </div>
+</section>
+<section class="exp edu">
+  <div class="wrap">
+    <p class="kicker">Formación</p>
+    <div class="head">
+      <h2>Actualización profesional</h2>
+      <p>Mi formación en psicología se complementa con estudios en sexualidad humana, terapia de pareja, análisis de la conducta y derechos sexuales y reproductivos.</p>
+    </div>
+    <div class="row solo"><h3>Psicología</h3></div>
+    <div class="row solo"><h3>Análisis de la conducta — enfoque profesional</h3></div>
+    <div class="row solo"><h3>Formación en psicología de la sexualidad</h3></div>
+    <div class="row solo"><h3>Evaluación e intervención clínica en conducta sexual compulsiva</h3></div>
+    <div class="row solo"><h3>Diseño de intervención en terapia de pareja</h3></div>
+    <div class="row solo"><h3>Pareja, erotismo y juguetes sexuales</h3></div>
+    <div class="row solo"><h3>Política Nacional Intersectorial de Sexualidad, Derechos Sexuales y Derechos Reproductivos 2026–2035</h3></div>
   </div>
 </section>
 <section class="cta">
   <div class="wrap">
     <h2>¿Trabajamos juntos?</h2>
-    <a class="btn" href="https://wa.me/573045688505?text=Hola%20KOR%2C%20quiero%20cotizar%20un%20taller." target="_blank" rel="noopener">Cotizar un taller <span aria-hidden="true">&#8599;</span></a>
+    <a class="btn btn-fx" href="https://wa.me/573045688505?text=Hola%20KOR%2C%20quiero%20cotizar%20un%20taller." target="_blank" rel="noopener">Cotizar un taller <span class="arr" aria-hidden="true"><span class="arr-i">&#8599;</span></span></a>
   </div>
 </section>
 <footer class="foot">
@@ -116,89 +153,6 @@ footer.foot a:hover{color:#000;}
     <a href="politicas.html">Política de datos</a>
   </div>
 </footer>
-<style id="kor-consent-css">
-#kc-banner{position:fixed;left:24px;bottom:24px;z-index:9999;width:calc(100% - 48px);max-width:420px;background:#FFFFFF;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.14);padding:26px 26px 22px;font-family:Aileron,system-ui,sans-serif;color:#111111;}
-#kc-banner[hidden],#kc-modal[hidden]{display:none;}
-#kc-banner h3{font-weight:600;font-size:20px;margin:0 0 10px;}
-#kc-banner p{font-weight:300;font-size:15px;line-height:1.55;color:#555;margin:0 0 10px;}
-#kc-banner .kc-links{font-size:14px;margin:0 0 18px;}
-#kc-banner a,#kc-modal a{color:#111111;}
-.kc-btns{display:flex;gap:10px;}
-.kc-btn{flex:1;border:1.5px solid #111111;background:#111111;color:#FFFFFF;border-radius:999px;padding:13px 14px;font:600 15px Aileron,system-ui,sans-serif;cursor:pointer;}
-.kc-btn.kc-alt{background:#FFFFFF;color:#111111;}
-#kc-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Aileron,system-ui,sans-serif;}
-#kc-modal .kc-card{background:#FFFFFF;border-radius:20px;max-width:520px;width:100%;padding:30px;max-height:90vh;overflow:auto;color:#111111;}
-#kc-modal h3{font-weight:600;font-size:22px;margin:0 0 8px;}
-#kc-modal .kc-intro{font-weight:300;font-size:15px;line-height:1.5;color:#555;margin:0 0 6px;}
-.kc-row{border-top:1px solid #EAEAEA;padding:18px 0;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;}
-.kc-row h4{margin:0 0 6px;font-weight:600;font-size:16px;}
-.kc-row p{margin:0;font-weight:300;font-size:14px;line-height:1.5;color:#555;}
-.kc-sw{position:relative;width:48px;height:28px;flex:none;}
-.kc-sw input{opacity:0;width:0;height:0;position:absolute;}
-.kc-sw span{position:absolute;inset:0;background:#D9D9D9;border-radius:999px;transition:.2s;cursor:pointer;}
-.kc-sw span::after{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#FFFFFF;border-radius:50%;transition:.2s;}
-.kc-sw input:checked + span{background:#111111;}
-.kc-sw input:checked + span::after{transform:translateX(20px);}
-.kc-sw input:disabled + span{opacity:.5;cursor:not-allowed;}
-#kc-cfg-link{color:inherit;text-decoration:underline;text-underline-offset:4px;}
-@media (max-width:600px){#kc-banner{left:12px;right:12px;bottom:12px;width:auto;max-width:none;}}
-</style>
-<div id="kc-banner" role="dialog" aria-labelledby="kc-t" hidden>
-  <h3 id="kc-t">Tu privacidad importa.</h3>
-  <p>Utilizamos tecnologías necesarias para recordar tus preferencias y, con tu autorización, Microsoft Clarity para analizar la navegación y mejorar tu experiencia.</p>
-  <p>Puedes modificar tu decisión en cualquier momento.</p>
-  <div class="kc-btns">
-    <button class="kc-btn" id="kc-accept" type="button">Aceptar todas</button>
-    <button class="kc-btn kc-alt" id="kc-reject" type="button">Rechazar opcionales</button>
-  </div>
-  <p class="kc-links" style="margin-top:16px"><a href="#" id="kc-open">Configurar preferencias ↗</a> · <a href="politicas.html">Política de tratamiento de datos ↗</a></p>
-</div>
-<div id="kc-modal" role="dialog" aria-modal="true" aria-labelledby="kc-mt" hidden>
-  <div class="kc-card">
-    <h3 id="kc-mt">Preferencias de privacidad</h3>
-    <p class="kc-intro">Decide qué tecnologías autorizas durante tu navegación por somoskor.com.</p>
-    <div class="kc-row">
-      <div><h4>Tecnologías necesarias</h4><p>Permiten recordar tus preferencias de privacidad y garantizar las funciones esenciales del sitio web.</p></div>
-      <label class="kc-sw"><input type="checkbox" checked disabled><span></span></label>
-    </div>
-    <div class="kc-row">
-      <div><h4>Analítica — Microsoft Clarity</h4><p>Nos permite comprender cómo interactúas con nuestros contenidos mediante estadísticas, mapas de calor y reproducciones de sesiones.</p></div>
-      <label class="kc-sw"><input type="checkbox" id="kc-analytics"><span></span></label>
-    </div>
-    <div class="kc-btns" style="margin-top:14px"><button class="kc-btn" id="kc-save" type="button">Guardar preferencias</button></div>
-  </div>
-</div>
-<script>
-(function(){
-  var KEY='kor_consent', MAX=183*24*3600*1000, CLARITY_ID='xhyhwgsnk4';
-  var NO_ANALYTICS=/taller\.html$/.test(location.pathname);
-  var banner=document.getElementById('kc-banner'), modal=document.getElementById('kc-modal');
-  var chk=document.getElementById('kc-analytics');
-  function read(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Date.now()-s.ts<MAX)return s;}catch(e){}return null;}
-  function store(a){try{localStorage.setItem(KEY,JSON.stringify({analytics:!!a,ts:Date.now()}));}catch(e){}}
-  function loadClarity(){
-    if(NO_ANALYTICS||window.__korClarity)return;
-    window.__korClarity=true;
-    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
-  }
-  function setAnalytics(a){
-    if(a){loadClarity();window.clarity&&window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});}
-    else if(window.clarity){window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});}
-  }
-  function openModal(e){if(e)e.preventDefault();chk.checked=!!(read()&&read().analytics);modal.hidden=false;}
-  function closeModal(){modal.hidden=true;}
-  function decide(a){store(a);setAnalytics(a);banner.hidden=true;closeModal();}
-  document.getElementById('kc-accept').onclick=function(){decide(true);};
-  document.getElementById('kc-reject').onclick=function(){decide(false);};
-  document.getElementById('kc-save').onclick=function(){decide(chk.checked);};
-  document.getElementById('kc-open').onclick=openModal;
-  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
-  var footers=document.querySelectorAll('footer');
-  if(footers.length){var f=footers[footers.length-1];var sep=document.createTextNode(' · ');var a=document.createElement('a');a.href='#';a.id='kc-cfg-link';a.textContent='Configurar cookies';a.onclick=openModal;f.appendChild(sep);f.appendChild(a);}
-  var s=read();
-  if(s){setAnalytics(s.analytics);}else{banner.hidden=false;}
-})();
-</script>
+<script src="kc.js"></script>
 </body>
 </html>
