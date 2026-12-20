@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller | KOR</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Aileron;font-weight:300;src:url(assets/fonts/Aileron-Light.otf) format("opentype");}
+@font-face{font-family:Aileron;font-weight:400;src:url(assets/fonts/Aileron-Regular.otf) format("opentype");}
+@font-face{font-family:Aileron;font-weight:600;src:url(assets/fonts/Aileron-SemiBold.otf) format("opentype");}
+*{box-sizing:border-box;}
+body{margin:0;background:#F1F1F1;font-family:Aileron,system-ui,sans-serif;color:#0D0D0D;}
+a{color:inherit;}
+.tp-nav{max-width:1240px;margin:0 auto;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;}
+.tp-nav img{height:28px;display:block;}
+.tp-nav nav{display:flex;gap:28px;font-size:17px;font-weight:300;}
+.tp-wrap{max-width:1240px;margin:0 auto;padding:60px 40px 110px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.tp-pill{display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:999px;padding:8px 18px;font-size:17px;font-weight:300;}
+.tp-pill:before{content:"";width:9px;height:9px;border-radius:50%;background:#0D0D0D;}
+.tp-h1{font-weight:300;font-size:60px;line-height:1.08;letter-spacing:-.01em;margin:28px 0 0;color:#000;}
+.tp-sub{font-weight:300;font-size:19px;color:#777;margin:16px 0 0;}
+.tp-desc{font-weight:300;font-size:20px;line-height:1.55;color:#777;margin:28px 0 0;max-width:520px;}
+.tp-dir{font-weight:300;font-size:18px;line-height:1.6;color:#777;margin:18px 0 0;max-width:520px;}
+.tp-info{margin-top:48px;}
+.tp-info-l{font-weight:300;font-size:20px;color:#777;margin:0 0 6px;}
+.tp-info-v{font-weight:400;font-size:24px;margin:0 0 30px;color:#000;text-decoration:none;display:block;}
+.tp-card{background:#FFFFFF;border-radius:18px;padding:44px;}
+.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.tp-field{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;}
+.tp-field label{font-weight:300;font-size:18px;color:#333;}
+.tp-field input,.tp-field textarea{font-family:inherit;font-size:17px;font-weight:300;border:1px solid #D9D9D9;border-radius:10px;padding:14px 16px;background:#FFFFFF;color:#0D0D0D;outline:none;}
+.tp-field input:focus,.tp-field textarea:focus{border-color:#0D0D0D;}
+.tp-field textarea{min-height:130px;resize:vertical;}
+.tp-check{display:flex;gap:12px;align-items:flex-start;font-weight:300;font-size:16px;color:#333;margin:6px 0 26px;}
+.tp-check input{margin-top:4px;}
+.tp-check a{text-decoration:underline;}
+.tp-submit{width:100%;background:#0D0D0D;color:#FFFFFF;border:0;border-radius:999px;padding:20px;font-family:inherit;font-size:19px;font-weight:300;cursor:pointer;}
+.tp-submit:hover{background:#2a2a2a;}
+.tp-foot{max-width:1240px;margin:0 auto;padding:0 40px 40px;font-size:15px;font-weight:300;color:#777;}
+@media (max-width:900px){
+.tp-nav{padding:22px 24px;}
+.tp-nav nav{gap:18px;font-size:15px;}
+.tp-wrap{grid-template-columns:1fr;padding:30px 24px 80px;gap:44px;}
+.tp-h1{font-size:44px;}
+.tp-card{padding:28px;}
+.tp-row{grid-template-columns:1fr;}
+.tp-foot{padding:0 24px 40px;}
+}
+</style>
+</head>
+<body>
+<header class="tp-nav">
+  <a href="index.html"><img src="assets/KOR-mark.svg" alt="KOR"></a>
+  <nav>
+    <a href="index.html#talleres-03">Talleres</a>
+    <a href="https://wa.me/573045688505" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+<main class="tp-wrap">
+  <section>
+    <span class="tp-pill" id="tp-pill"></span>
+    <h1 class="tp-h1" id="tp-name"></h1>
+    <p class="tp-sub" id="tp-sub"></p>
+    <p class="tp-desc" id="tp-desc"></p>
+    <p class="tp-dir" id="tp-dir"></p>
+    <div class="tp-info">
+      <p class="tp-info-l">Correo</p>
+      <a class="tp-info-v" href="mailto:korconsulting.co@gmail.com">korconsulting.co@gmail.com</a>
+      <p class="tp-info-l">Teléfono</p>
+      <a class="tp-info-v" href="https://wa.me/573045688505" target="_blank" rel="noopener">+57 304 568 8505</a>
+      <p class="tp-info-l">Ubicación</p>
+      <p class="tp-info-v">Cali, Colombia</p>
+    </div>
+  </section>
+  <section class="tp-card">
+    <form id="tp-form">
+      <div class="tp-row">
+        <div class="tp-field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" placeholder="Nombre" required></div>
+        <div class="tp-field"><label for="f-org">Organización</label><input id="f-org" name="organizacion" placeholder="Empresa, institución o estudio"></div>
+      </div>
+      <div class="tp-field"><label for="f-mail">Correo</label><input id="f-mail" name="correo" type="email" placeholder="tu@correo.com" required></div>
+      <div class="tp-field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" placeholder="+57 300 000 0000"></div>
+      <div class="tp-field"><label for="f-msg">Cuéntanos sobre tu grupo</label><textarea id="f-msg" name="mensaje" placeholder="Número de personas, fecha tentativa, objetivos…"></textarea></div>
+      <label class="tp-check"><input type="checkbox" required> <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+      <button class="tp-submit" type="submit">Enviar &#8599;</button>
+    </form>
+  </section>
+</main>
+<script>
+(function(){
+  var T={
+    1:{name:"Más allá de las métricas",pill:"Industria sexual",sub:"Bienestar en la industria webcam",desc:"Desarrollar herramientas para el cuidado emocional en la industria camming.",dir:"Dirigidos a modelos webcam, creadores de contenido para adultos, monitores y equipos de liderazgo de estudios webcam."},
+    2:{name:"Cuando el trabajo pesa",pill:"Sector empresarial",sub:"Bienestar organizacional",desc:"Reconocer señales de sobrecarga y desarrollar estrategias de autocuidado.",dir:"Dirigidos a empresas, equipos de trabajo, líderes y áreas de talento humano interesados en promover la salud mental y prevenir riesgos psicosociales."},
+    3:{name:"Cuerpos, vínculos y decisiones",pill:"Sector educativo",sub:"Educación sexual integral",desc:"Promover una vivencia de la sexualidad informada, autónoma y respetuosa.",dir:"Dirigidos a instituciones educativas, niñas, niños, adolescentes y jóvenes, con contenidos adaptados a cada etapa del desarrollo."},
+    4:{name:"Diseñemos tu taller",pill:"A la medida",sub:"Talleres personalizados",desc:"Cuéntanos qué tema quieres abordar y construyamos juntos una propuesta.",dir:"Tú eliges la temática, la población y los objetivos. Nosotros diseñamos una experiencia de aprendizaje adaptada a las necesidades y características de tu grupo."}
+  };
+  var id=new URLSearchParams(location.search).get('t');
+  var t=T[id]||T[4];
+  document.title=t.name+" | KOR";
+  document.getElementById('tp-pill').textContent=t.pill;
+  document.getElementById('tp-name').textContent=t.name;
+  document.getElementById('tp-sub').textContent=t.sub;
+  document.getElementById('tp-desc').textContent=t.desc;
+  document.getElementById('tp-dir').textContent=t.dir;
+  document.getElementById('tp-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, v=function(n){return (f.elements[n].value||'').trim()||'-';};
+    var txt='Hola KOR, quiero información sobre el taller "'+t.name+'".\n'+
+      'Nombre: '+v('nombre')+'\nOrganización: '+v('organizacion')+'\nCorreo: '+v('correo')+'\nTeléfono: '+v('telefono')+'\nMensaje: '+v('mensaje');
+    window.open('https://wa.me/573045688505?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+})();
+</script>
+<script src="kc.js"></script>
+</body>
+</html>
