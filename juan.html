@@ -46,7 +46,7 @@ header.top nav a:hover{color:#000;}
 .tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;}
 .exp.edu{padding-top:0;padding-bottom:0;}
 .row.solo{grid-template-columns:1fr;padding:24px 0;}
-.row.solo h3{margin:0;}
+.row.solo h3{margin:0;font-size:20px;line-height:1.3;}
 .tags span{background:#E4E4E4;border-radius:999px;padding:8px 18px;font-size:15px;transition:background .35s ease,color .35s ease;}
 @media (hover:hover){.row:hover .tags span{background:#0D0D0D;color:#FFFFFF;}}
 .cta{padding:120px 0;text-align:center;}
@@ -56,9 +56,15 @@ footer.foot .wrap{display:flex;justify-content:space-between;align-items:center;
 footer.foot a:hover{color:#000;}
 @media (max-width:900px){
   .hero,.exp .head{grid-template-columns:1fr;gap:28px;}
-  .row{grid-template-columns:1fr;row-gap:14px;}
-  .tags{justify-content:flex-start;}
-  header.top nav{display:none;}
+  .row{grid-template-columns:1fr auto;column-gap:16px;row-gap:14px;}
+  .row>div:first-child{grid-column:1;grid-row:1;}
+  .row>.tags{grid-column:2;grid-row:1;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;gap:8px;}
+  .row>.what{grid-column:1/-1;grid-row:2;}
+  .tags span{white-space:nowrap;font-size:13px;padding:6px 14px;}
+  .row.solo h3{font-size:18px;}
+  
+  header.top nav{gap:18px;font-size:15px;}}
+@media (max-width:420px){header.top img{height:26px;}header.top nav{gap:14px;font-size:14px;}
 }
 </style>
 </head>
