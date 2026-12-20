@@ -112,5 +112,89 @@ a{color:inherit;}
   });
 })();
 </script>
+<style id="kor-consent-css">
+#kc-banner{position:fixed;left:24px;bottom:24px;z-index:9999;width:calc(100% - 48px);max-width:420px;background:#FFFFFF;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.14);padding:26px 26px 22px;font-family:Aileron,system-ui,sans-serif;color:#111111;}
+#kc-banner[hidden],#kc-modal[hidden]{display:none;}
+#kc-banner h3{font-weight:600;font-size:20px;margin:0 0 10px;}
+#kc-banner p{font-weight:300;font-size:15px;line-height:1.55;color:#555;margin:0 0 10px;}
+#kc-banner .kc-links{font-size:14px;margin:0 0 18px;}
+#kc-banner a,#kc-modal a{color:#111111;}
+.kc-btns{display:flex;gap:10px;}
+.kc-btn{flex:1;border:1.5px solid #111111;background:#111111;color:#FFFFFF;border-radius:999px;padding:13px 14px;font:600 15px Aileron,system-ui,sans-serif;cursor:pointer;}
+.kc-btn.kc-alt{background:#FFFFFF;color:#111111;}
+#kc-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Aileron,system-ui,sans-serif;}
+#kc-modal .kc-card{background:#FFFFFF;border-radius:20px;max-width:520px;width:100%;padding:30px;max-height:90vh;overflow:auto;color:#111111;}
+#kc-modal h3{font-weight:600;font-size:22px;margin:0 0 8px;}
+#kc-modal .kc-intro{font-weight:300;font-size:15px;line-height:1.5;color:#555;margin:0 0 6px;}
+.kc-row{border-top:1px solid #EAEAEA;padding:18px 0;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;}
+.kc-row h4{margin:0 0 6px;font-weight:600;font-size:16px;}
+.kc-row p{margin:0;font-weight:300;font-size:14px;line-height:1.5;color:#555;}
+.kc-sw{position:relative;width:48px;height:28px;flex:none;}
+.kc-sw input{opacity:0;width:0;height:0;position:absolute;}
+.kc-sw span{position:absolute;inset:0;background:#D9D9D9;border-radius:999px;transition:.2s;cursor:pointer;}
+.kc-sw span::after{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#FFFFFF;border-radius:50%;transition:.2s;}
+.kc-sw input:checked + span{background:#111111;}
+.kc-sw input:checked + span::after{transform:translateX(20px);}
+.kc-sw input:disabled + span{opacity:.5;cursor:not-allowed;}
+#kc-cfg-link{color:inherit;text-decoration:underline;text-underline-offset:4px;}
+@media (max-width:600px){#kc-banner{left:12px;right:12px;bottom:12px;width:auto;max-width:none;}}
+</style>
+<div id="kc-banner" role="dialog" aria-labelledby="kc-t" hidden>
+  <h3 id="kc-t">Tu privacidad importa.</h3>
+  <p>Utilizamos tecnologías necesarias para recordar tus preferencias y, con tu autorización, Microsoft Clarity para analizar la navegación y mejorar tu experiencia.</p>
+  <p>Puedes modificar tu decisión en cualquier momento.</p>
+  <div class="kc-btns">
+    <button class="kc-btn" id="kc-accept" type="button">Aceptar todas</button>
+    <button class="kc-btn kc-alt" id="kc-reject" type="button">Rechazar opcionales</button>
+  </div>
+  <p class="kc-links" style="margin-top:16px"><a href="#" id="kc-open">Configurar preferencias ↗</a> · <a href="politicas.html">Política de tratamiento de datos ↗</a></p>
+</div>
+<div id="kc-modal" role="dialog" aria-modal="true" aria-labelledby="kc-mt" hidden>
+  <div class="kc-card">
+    <h3 id="kc-mt">Preferencias de privacidad</h3>
+    <p class="kc-intro">Decide qué tecnologías autorizas durante tu navegación por somoskor.com.</p>
+    <div class="kc-row">
+      <div><h4>Tecnologías necesarias</h4><p>Permiten recordar tus preferencias de privacidad y garantizar las funciones esenciales del sitio web.</p></div>
+      <label class="kc-sw"><input type="checkbox" checked disabled><span></span></label>
+    </div>
+    <div class="kc-row">
+      <div><h4>Analítica — Microsoft Clarity</h4><p>Nos permite comprender cómo interactúas con nuestros contenidos mediante estadísticas, mapas de calor y reproducciones de sesiones.</p></div>
+      <label class="kc-sw"><input type="checkbox" id="kc-analytics"><span></span></label>
+    </div>
+    <div class="kc-btns" style="margin-top:14px"><button class="kc-btn" id="kc-save" type="button">Guardar preferencias</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='kor_consent', MAX=183*24*3600*1000, CLARITY_ID='xhyhwgsnk4';
+  var NO_ANALYTICS=/taller\.html$/.test(location.pathname);
+  var banner=document.getElementById('kc-banner'), modal=document.getElementById('kc-modal');
+  var chk=document.getElementById('kc-analytics');
+  function read(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Date.now()-s.ts<MAX)return s;}catch(e){}return null;}
+  function store(a){try{localStorage.setItem(KEY,JSON.stringify({analytics:!!a,ts:Date.now()}));}catch(e){}}
+  function loadClarity(){
+    if(NO_ANALYTICS||window.__korClarity)return;
+    window.__korClarity=true;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
+  }
+  function setAnalytics(a){
+    if(a){loadClarity();window.clarity&&window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});}
+    else if(window.clarity){window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});}
+  }
+  function openModal(e){if(e)e.preventDefault();chk.checked=!!(read()&&read().analytics);modal.hidden=false;}
+  function closeModal(){modal.hidden=true;}
+  function decide(a){store(a);setAnalytics(a);banner.hidden=true;closeModal();}
+  document.getElementById('kc-accept').onclick=function(){decide(true);};
+  document.getElementById('kc-reject').onclick=function(){decide(false);};
+  document.getElementById('kc-save').onclick=function(){decide(chk.checked);};
+  document.getElementById('kc-open').onclick=openModal;
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+  var footers=document.querySelectorAll('footer');
+  if(footers.length){var f=footers[footers.length-1];var sep=document.createTextNode(' · ');var a=document.createElement('a');a.href='#';a.id='kc-cfg-link';a.textContent='Configurar cookies';a.onclick=openModal;f.appendChild(sep);f.appendChild(a);}
+  var s=read();
+  if(s){setAnalytics(s.analytics);}else{banner.hidden=false;}
+})();
+</script>
 </body>
 </html>
