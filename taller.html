@@ -83,6 +83,7 @@ a{color:inherit;}
       <div class="tp-field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" placeholder="+57 300 000 0000"></div>
       <div class="tp-field"><label for="f-msg">Cuéntanos sobre tu grupo</label><textarea id="f-msg" name="mensaje" placeholder="Número de personas, fecha tentativa, objetivos…"></textarea></div>
       <label class="tp-check"><input type="checkbox" required> <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="tp-submit" type="submit">Enviar &#8599;</button>
     </form>
   </section>
@@ -103,12 +104,24 @@ a{color:inherit;}
   document.getElementById('tp-sub').textContent=t.sub;
   document.getElementById('tp-desc').textContent=t.desc;
   document.getElementById('tp-dir').textContent=t.dir;
+  var SB_URL='https://okgfgkegeurtssyrgbxk.supabase.co';
+  var SB_KEY='sb_publishable_wjouGgMgxC0-C7_o7xPpbA_sqxmp7o9';
   document.getElementById('tp-form').addEventListener('submit',function(e){
     e.preventDefault();
-    var f=e.target, v=function(n){return (f.elements[n].value||'').trim()||'-';};
-    var txt='Hola KOR, quiero información sobre el taller "'+t.name+'".\n'+
-      'Nombre: '+v('nombre')+'\nOrganización: '+v('organizacion')+'\nCorreo: '+v('correo')+'\nTeléfono: '+v('telefono')+'\nMensaje: '+v('mensaje');
-    window.open('https://wa.me/573045688505?text='+encodeURIComponent(txt),'_blank','noopener');
+    var f=e.target, btn=f.querySelector('.tp-submit');
+    if(f.elements.website.value) return;
+    var val=function(n){return (f.elements[n].value||'').trim()||null;};
+    var body={taller:t.name,nombre:val('nombre'),organizacion:val('organizacion'),correo:val('correo'),telefono:val('telefono'),mensaje:val('mensaje')};
+    btn.disabled=true; btn.textContent='Enviando…';
+    fetch(SB_URL+'/rest/v1/solicitudes',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body)})
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        f.innerHTML='<p style="font-size:19px;font-weight:300;line-height:1.6">Recibimos tu solicitud. Te escribimos en menos de 24 horas.</p>';
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent='Enviar \u2197';
+        alert('No pudimos enviar tu solicitud. Intenta de nuevo en un momento.');
+      });
   });
 })();
 </script>
