@@ -35,6 +35,7 @@ a{color:inherit;}
 .tp-check{display:flex;gap:12px;align-items:flex-start;font-weight:300;font-size:16px;color:#333;margin:6px 0 26px;}
 .tp-check input{margin-top:4px;}
 .tp-check a{text-decoration:underline;}
+.tp-check.tp-check-2{margin-top:-16px;}
 .tp-submit{width:100%;background:#0D0D0D;color:#FFFFFF;border:0;border-radius:999px;padding:20px;font-family:inherit;font-size:19px;font-weight:300;cursor:pointer;}
 .tp-submit:hover{background:#2a2a2a;}
 .tp-foot{max-width:1240px;margin:0 auto;padding:0 40px 40px;font-size:15px;font-weight:300;color:#777;}
@@ -82,7 +83,8 @@ a{color:inherit;}
       <div class="tp-field"><label for="f-mail">Correo</label><input id="f-mail" name="correo" type="email" placeholder="tu@correo.com" required></div>
       <div class="tp-field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" placeholder="+57 300 000 0000"></div>
       <div class="tp-field"><label for="f-msg">Cuéntanos sobre tu grupo</label><textarea id="f-msg" name="mensaje" placeholder="Número de personas, fecha tentativa, objetivos…"></textarea></div>
-      <label class="tp-check"><input type="checkbox" required> <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+      <label class="tp-check"><input type="checkbox" name="acepta_terminos" required> <span>Acepto los <a href="terminos.html" target="_blank" rel="noopener">términos y condiciones</a> y la <a href="reembolso.html" target="_blank" rel="noopener">política de reembolso</a>.</span></label>
+      <label class="tp-check tp-check-2"><input type="checkbox" name="acepta_privacidad" required> <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener">política de privacidad y tratamiento de datos</a>.</span></label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="tp-submit" type="submit">Enviar &#8599;</button>
     </form>
@@ -111,7 +113,9 @@ a{color:inherit;}
     var f=e.target, btn=f.querySelector('.tp-submit');
     if(f.elements.website.value) return;
     var val=function(n){return (f.elements[n].value||'').trim()||null;};
-    var body={taller:t.name,nombre:val('nombre'),organizacion:val('organizacion'),correo:val('correo'),telefono:val('telefono'),mensaje:val('mensaje')};
+    var body={taller:t.name,nombre:val('nombre'),organizacion:val('organizacion'),correo:val('correo'),telefono:val('telefono'),mensaje:val('mensaje'),
+      acepta_terminos:f.elements.acepta_terminos.checked,acepta_privacidad:f.elements.acepta_privacidad.checked,
+      version_textos:'2026-12-20',pagina:location.pathname+location.search,user_agent:(navigator.userAgent||'').slice(0,300)};
     btn.disabled=true; btn.textContent='Enviando…';
     fetch(SB_URL+'/rest/v1/solicitudes',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body)})
       .then(function(r){
