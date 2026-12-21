@@ -58,12 +58,17 @@ footer.foot a:hover{color:#000;}
   .hero,.exp .head{grid-template-columns:1fr;gap:28px;}
   .row{grid-template-columns:1fr auto;column-gap:16px;row-gap:14px;}
   .row>div:first-child{grid-column:1;grid-row:1;}
-  .row>.tags{grid-column:2;grid-row:1;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;gap:8px;}
-  .row>.what{grid-column:1/-1;grid-row:2;}
-  .tags span{white-space:nowrap;font-size:13px;padding:6px 14px;}
+  .row>.tags{grid-column:2;grid-row:1;flex-direction:row;flex-wrap:nowrap;justify-content:flex-end;align-items:flex-start;gap:6px;}
+  .row>.what{grid-column:1/-1;grid-row:2;text-align:justify;hyphens:auto;}
+  .solo-escritorio{display:none !important;}
+  footer.foot .wrap{display:block;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tags span{white-space:nowrap;font-size:12px;padding:5px 11px;}
   .row.solo h3{font-size:18px;}
+  .row .when.one-line{white-space:nowrap;}
+  .row>div:first-child{min-width:0;}
   
-  header.top nav{gap:18px;font-size:15px;}}
+  header.top nav{gap:18px;font-size:15px;}
+  footer.foot{font-size:clamp(9px,2.5vw,14px);}}
 @media (max-width:420px){header.top img{height:26px;}header.top nav{gap:14px;font-size:14px;}
 }
 </style>
@@ -102,32 +107,32 @@ footer.foot a:hover{color:#000;}
     <div class="row">
       <div><h3>Cofundador de KOR</h3><p class="when">Cali, Colombia</p><p class="year">2026</p></div>
       <p class="what">Diseño de talleres y consultoría organizacional para estudios webcam, empresas e instituciones.</p>
-      <div class="tags"><span>Consultoría</span><span>Talleres</span></div>
+      <div class="tags"><span class="solo-escritorio">Consultoría</span><span>Talleres</span></div>
     </div>
     <div class="row">
       <div><h3>Psicólogo</h3><p class="when">Pineapple Support</p><p class="year">2025 – 2026</p></div>
       <p class="what">Acompañamiento psicológico y facilitación de talleres de educación sexual con modelos webcam de Latinoamérica.</p>
-      <div class="tags"><span>Sexualidad</span><span>Ética afirmativa</span></div>
+      <div class="tags"><span>Sexualidad</span><span class="solo-escritorio">Ética afirmativa</span></div>
     </div>
     <div class="row">
-      <div><h3>Psicólogo</h3><p class="when">Secretaría de Salud Departamental</p><p class="year">2026</p></div>
+      <div><h3>Psicólogo</h3><p class="when one-line">Secretaría de Salud Departamental</p><p class="year">2026</p></div>
       <p class="what">Talleres de fortalecimiento socioemocional, promoción de la salud mental y prevención del riesgo psicosocial en el Valle del Cauca.</p>
-      <div class="tags"><span>Salud mental</span><span>Comunidad</span></div>
+      <div class="tags"><span class="solo-escritorio">Salud mental</span><span>Comunidad</span></div>
     </div>
     <div class="row">
       <div><h3>Tallerista</h3><p class="when">Secretaría de Educación Distrital</p><p class="year">2024 – 2026</p></div>
       <p class="what">Diseño y facilitación de talleres de educación sexual integral, diversidad y prevención de violencias con estudiantes, docentes y familias.</p>
-      <div class="tags"><span>Educación</span><span>Adolescencia</span></div>
+      <div class="tags"><span>Educación</span><span class="solo-escritorio">Adolescencia</span></div>
     </div>
     <div class="row">
       <div><h3>Consultor</h3><p class="when">Sector empresarial</p><p class="year">2022 – 2023</p></div>
       <p class="what">Diseño e implementación de programas de capacitación, bienestar laboral y fortalecimiento del clima organizacional.</p>
-      <div class="tags"><span>Bienestar</span><span>Talento humano</span></div>
+      <div class="tags"><span>Bienestar</span><span class="solo-escritorio">Talento humano</span></div>
     </div>
     <div class="row">
       <div><h3>Psicólogo</h3><p class="when">Secretaría de Seguridad y Justicia</p><p class="year">2020 – 2021</p></div>
       <p class="what">Diseño de talleres de justicia restaurativa, reparación simbólica y resocialización con adolescentes y adultos privados de la libertad.</p>
-      <div class="tags"><span>Justicia restaurativa</span><span>Reinserción</span></div>
+      <div class="tags"><span>Justicia restaurativa</span><span class="solo-escritorio">Reinserción</span></div>
     </div>
   </div>
 </section>
@@ -155,8 +160,7 @@ footer.foot a:hover{color:#000;}
 </section>
 <footer class="foot">
   <div class="wrap">
-    <span>&copy; 2026 KOR</span>
-    <a href="politicas.html">Política de privacidad</a> · <a href="terminos.html">Términos</a> · <a href="reembolso.html">Reembolso</a>
+    <span>&copy; 2026 KOR</span> · <a href="politicas.html">Política de privacidad</a> · <a href="terminos.html">Términos</a>
   </div>
 </footer>
 <script src="kc.js"></script>
