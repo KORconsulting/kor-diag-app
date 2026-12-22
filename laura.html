@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura Cardona | KOR (borrador)</title>
+<style>
+@font-face{font-family:Aileron;src:url(assets/fonts/Aileron-Light.otf) format("opentype");font-weight:300;}
+@font-face{font-family:Aileron;src:url(assets/fonts/Aileron-Regular.otf) format("opentype");font-weight:400;}
+@font-face{font-family:Aileron;src:url(assets/fonts/Aileron-SemiBold.otf) format("opentype");font-weight:600;}
+*{box-sizing:border-box;}
+body{margin:0;background:#F3F3F3;color:#0D0D0D;font-family:Aileron,system-ui,sans-serif;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0;}
+header.top img{height:34px;display:block;}
+header.top nav{display:flex;gap:30px;font-size:16px;color:#333;}
+header.top nav a:hover{color:#000;}
+.hero{padding:70px 0 52px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.hero .eyebrow{font-weight:400;font-size:20px;margin:0 0 8px;}
+.hero h1{font-weight:400;font-size:clamp(56px,7vw,104px);line-height:1;letter-spacing:-.02em;margin:0;color:#000;}
+.hero .lead{font-weight:300;font-size:19px;line-height:1.6;color:#333;margin:0 0 30px;}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#0D0D0D;color:#fff;border-radius:999px;padding:16px 30px;font-size:17px;font-weight:600;}
+.btn:hover{background:#000;}
+.btn-fx{transition:background-color .6s cubic-bezier(.4,0,.2,1),color .6s cubic-bezier(.4,0,.2,1);}
+.btn-fx .arr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:1.1em;height:1.2em;overflow:hidden;}
+.btn-fx .arr-i{display:block;line-height:1;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.btn-fx .arr::before{content:"\2197";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;transform:translate(-1.3em,1.3em);transition:transform .6s cubic-bezier(.4,0,.2,1);}
+@media (hover:hover){.btn-fx:hover{background:#E4E4E4;color:#0D0D0D;}.btn-fx:hover .arr-i{transform:translate(1.3em,-1.3em);}.btn-fx:hover .arr::before{transform:translate(0,0);}}
+@media (prefers-reduced-motion:reduce){.btn-fx,.btn-fx .arr-i,.btn-fx .arr::before{transition:none;}}
+/* Alto visible = el de la foto de Juan (16:9 a todo el ancho, menos 38px arriba y abajo). Se recorta por arriba. */
+.band{background:#E6E6E6;container-type:inline-size;}
+.band .photo{max-width:none;margin:0;padding:0;overflow:hidden;height:calc(56.25cqw - 76px);display:flex;justify-content:center;align-items:flex-end;}
+.band img{display:block;flex:none;width:auto;height:max(min(88vh,75vw),calc(56.25cqw - 76px));border-radius:0;filter:grayscale(1);margin:0;}
+.exp{background:#F3F3F3;padding:110px 0 100px;}
+.exp .kicker{font-size:17px;display:flex;align-items:center;gap:12px;margin:0 0 20px;}
+.exp .kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#0D0D0D;}
+.exp .head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px;}
+.exp h2{font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1.08;letter-spacing:-.02em;margin:0;color:#000;}
+.exp .head p{font-weight:300;font-size:18px;line-height:1.6;color:#555;margin:0;}
+.row{display:grid;grid-template-columns:1.1fr 1fr 1fr;column-gap:40px;align-items:start;padding:30px 0;border-top:1px solid #DADADA;}
+.row:last-child{border-bottom:1px solid #DADADA;}
+.row h3{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 8px;color:#000;}
+.row .when{font-weight:300;font-size:16px;color:#777;margin:0;}
+.row .year{font-weight:300;font-size:15px;color:#999;margin:4px 0 0;}
+.row .what{font-weight:300;font-size:17px;line-height:1.55;color:#333;margin:0;}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;}
+.exp.edu{padding-top:0;padding-bottom:0;}
+.row.solo{grid-template-columns:1fr;padding:24px 0;}
+.row.solo h3{margin:0;font-size:20px;line-height:1.3;}
+.tags span{background:#E4E4E4;border-radius:999px;padding:8px 18px;font-size:15px;transition:background .35s ease,color .35s ease;}
+@media (hover:hover){.row:hover .tags span{background:#0D0D0D;color:#FFFFFF;}}
+.cta{padding:120px 0;text-align:center;}
+.cta h2{font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1.08;letter-spacing:-.02em;margin:0 0 30px;color:#000;}
+footer.foot{background:#F3F3F3;border-top:1px solid #DADADA;padding:34px 0;font-size:14px;color:#555;}
+footer.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+footer.foot a:hover{color:#000;}
+@media (max-width:900px){
+  .hero,.exp .head{grid-template-columns:1fr;gap:28px;}
+  .row{grid-template-columns:1fr auto;column-gap:16px;row-gap:14px;}
+  .row>div:first-child{grid-column:1;grid-row:1;}
+  .row>.tags{grid-column:2;grid-row:1;flex-direction:row;flex-wrap:nowrap;justify-content:flex-end;align-items:flex-start;gap:6px;}
+  .row>.what{grid-column:1/-1;grid-row:2;text-align:justify;hyphens:auto;}
+  .solo-escritorio{display:none !important;}
+  footer.foot .wrap{display:block;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tags span{white-space:nowrap;font-size:12px;padding:5px 11px;}
+  .row.solo h3{font-size:18px;}
+  .band img{height:max(calc(56.25cqw - 76px),34cqw);}
+  .row .when.one-line{white-space:nowrap;}
+  .row>div:first-child{min-width:0;}
+  
+  header.top nav{gap:18px;font-size:15px;}
+  footer.foot{font-size:clamp(9px,2.5vw,14px);}}
+@media (max-width:420px){header.top img{height:26px;}header.top nav{gap:14px;font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="#"><img src="assets/KOR-mark.svg" alt="KOR"></a>
+    <nav>
+      <a href="#">Nosotros</a>
+      <a href="#">Talleres</a>
+      <a href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Hola, soy</p>
+      <h1>Laura</h1>
+    </div>
+    <div>
+      <p class="lead">Acompaño procesos de bienestar emocional y desarrollo humano desde la psicología clínica, el trabajo grupal y la gestión del talento humano.</p>
+      <a class="btn btn-fx" href="#" target="_blank" rel="noopener">Hablemos <span class="arr" aria-hidden="true"><span class="arr-i">&#8599;</span></span></a>
+    </div>
+  </section>
+</div>
+<section class="band">
+  <div class="photo"><img src="assets/laura-foto.jpg" alt="Laura Cardona"></div>
+</section>
+<section class="exp">
+  <div class="wrap">
+    <p class="kicker">Trayectoria</p>
+    <div class="head">
+      <h2>Mi camino como psicóloga</h2>
+      <p>Trabajo en salud mental, bienestar emocional y desarrollo humano con personas, familias, equipos de trabajo y grupos vinculados a la industria sexual.</p>
+    </div>
+    <div class="row">
+      <div><h3>Psicóloga clínica</h3><p class="when">Cali, Colombia</p><p class="year">2023 – Actualidad</p></div>
+      <p class="what">Acompañamiento psicológico en procesos de ansiedad, depresión, duelo y regulación emocional desde un enfoque humanista.</p>
+      <div class="tags"><span>Terapia</span><span class="solo-escritorio">Salud mental</span></div>
+    </div>
+    <div class="row">
+      <div><h3>Psicóloga</h3><p class="when">Industria camming</p><p class="year">2023 – Actualidad</p></div>
+      <p class="what">Acompañamiento clínico a modelos webcam, abordando las necesidades emocionales y psicosociales relacionadas con su contexto personal y laboral.</p>
+      <div class="tags"><span>Ética afirmativa</span><span class="solo-escritorio">Industria webcam</span></div>
+    </div>
+    <div class="row">
+      <div><h3>Tallerista</h3><p class="when">Sector empresarial</p></div>
+      <p class="what">Facilitación de talleres y conferencias sobre inteligencia emocional, autoestima, duelo y gestión de las emociones.</p>
+      <div class="tags"><span>Organizacional</span><span class="solo-escritorio">Autoconocimiento</span></div>
+    </div>
+    <div class="row">
+      <div><h3>Psicóloga</h3><p class="when">Universidad EAFIT</p><p class="year">2023</p></div>
+      <p class="what">Intervención psicosocial y desarrollo de talleres formativos con familias en situación de vulnerabilidad para fortalecer la convivencia en el hogar.</p>
+      <div class="tags"><span>Familias</span><span class="solo-escritorio">Comunidad</span></div>
+    </div>
+    <div class="row">
+      <div><h3>Analista de <span style="white-space:nowrap">gestión humana</span></h3><p class="when">Sector empresarial</p><p class="year">2021 – 2023</p></div>
+      <p class="what">Diseño y facilitación de espacios de formación en clima laboral, bienestar psicológico y prevención del acoso laboral.</p>
+      <div class="tags"><span>Talento humano</span><span class="solo-escritorio">Bienestar</span></div>
+    </div>
+    <div class="row">
+      <div><h3>Psicóloga</h3><p class="when">Clínica de Oftalmología<span class="solo-escritorio"> de Cali</span></p><p class="year">2019 – 2020</p></div>
+      <p class="what">Entrevistas y pruebas psicotécnicas, evaluación de desempeño y clima laboral, y conversatorios sobre salud mental y acoso laboral.</p>
+      <div class="tags"><span>Clima laboral</span><span class="solo-escritorio">Talento humano</span></div>
+    </div>
+  </div>
+</section>
+<section class="exp edu">
+  <div class="wrap">
+    <p class="kicker">Formación</p>
+    <div class="head">
+      <h2>Actualización profesional</h2>
+      <p>Mi formación en psicología se complementa con seminarios y cursos en talento humano, atención a víctimas y rutas de salud mental.</p>
+    </div>
+    <div class="row solo"><h3>Psicología</h3></div>
+    <div class="row solo"><h3>Análisis humanista — enfoque profesional</h3></div>
+    <div class="row solo"><h3>Seminario Internacional de Gestión del Talento Humano</h3></div>
+    <div class="row solo"><h3>Atención integral a víctimas de violencia sexual y de género</h3></div>
+    <div class="row solo"><h3>Actualización en rutas de atención en salud mental</h3></div>
+    <div class="row solo"><h3>Promoción y prevención del acoso laboral</h3></div>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>¿Trabajamos juntos?</h2>
+    <a class="btn btn-fx" href="#" target="_blank" rel="noopener">Cotizar un taller <span class="arr" aria-hidden="true"><span class="arr-i">&#8599;</span></span></a>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 KOR</span> · <a href="politicas.html">Política de privacidad</a> · <a href="terminos.html">Términos</a>
+  </div>
+</footer>
+</body>
+</html>
