@@ -48,12 +48,13 @@ a{color:inherit;}
 .tp-foot{padding:0 24px 40px;}
 }
 </style>
+<script>(function(){var p=location.pathname;if(/(^|\.)somoskor\.com$/.test(location.hostname)&&/\.html$/.test(p))history.replaceState(null,'',p.replace(/(index)?\.html$/,'')+location.search+location.hash);})();</script>
 </head>
 <body>
 <header class="tp-nav">
-  <a href="index.html"><img src="assets/KOR-mark.svg" alt="KOR"></a>
+  <a href="/"><img src="assets/KOR-mark.svg" alt="KOR"></a>
   <nav>
-    <a href="index.html#talleres-03">Talleres</a>
+    <a href="/#talleres-03">Talleres</a>
     <a href="https://wa.me/573045688505" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
 </header>
@@ -75,8 +76,8 @@ a{color:inherit;}
       <div class="tp-field"><label for="f-mail">Correo</label><input id="f-mail" name="correo" type="email" placeholder="tu@correo.com" required></div>
       <div class="tp-field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" placeholder="+57 300 000 0000"></div>
       <div class="tp-field"><label for="f-msg">Cuéntanos sobre tu grupo</label><textarea id="f-msg" name="mensaje" placeholder="Número de personas, fecha tentativa, objetivos…"></textarea></div>
-      <label class="tp-check"><input type="checkbox" name="acepta_terminos" required> <span>Acepto los <a href="terminos.html" target="_blank" rel="noopener">términos y condiciones</a>.</span></label>
-      <label class="tp-check tp-check-2"><input type="checkbox" name="acepta_privacidad" required> <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener">política de privacidad y tratamiento de datos</a>.</span></label>
+      <label class="tp-check"><input type="checkbox" name="acepta_terminos" required> <span>Acepto los <a href="/terminos" target="_blank" rel="noopener">términos y condiciones</a>.</span></label>
+      <label class="tp-check tp-check-2"><input type="checkbox" name="acepta_privacidad" required> <span>Acepto la <a href="/politicas" target="_blank" rel="noopener">política de privacidad y tratamiento de datos</a>.</span></label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="tp-submit" type="submit">Enviar &#8599;</button>
     </form>
